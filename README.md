@@ -45,5 +45,6 @@ You can learn more in the [Create React App documentation](https://facebook.gith
 
 To learn React, check out the [React documentation](https://reactjs.org/).
 
-#otaku-task-list
+## otaku-task-list
+
 otaku-task-list is a task-list with otaku themes.

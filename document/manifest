@@ -1,0 +1,28 @@
+debo crear un programa de task-list para movil.
+
+el task-list debe permitir al usuario crear tantas tareas como desee.
+
+cada task debe tener 3 propiedades; el nombre, la descripcion y la fecha y hora,
+de las cuales solo mostrara el nombre y la hora. al hacer click sobre una task(o tocarla con el dedo), se abrira un
+menu modal, similar a el de creacion de la task donde se debera mostrar toda la info de la task y el usuario tendra la
+opcion de editar cada una de propiedades de la misma, y para que dicho cambio se guarde el usuario debera presionar el
+boton de guardado, en caso de cerrar el modal sin guardar los cambios, dichos cambios no se veran reflejados y seran borrados. 
+dentro de dicho modal tambien se mostrara un boton para eleminar la task, tras pulsar el boton aparecera un texto de confirmacion,
+si el usuario confirma la accion la task sera eliminada.
+
+las task una vez creadas se colocaran en una seccion que tiene como nombre:el dia de semana, el dia, el mes y el año especificado en la task.
+en caso de que dicha seccion no exista se creara una nueva, utilizando la informacion de la task como referencia.
+en caso de que alguna de las fechas coincida con la fecha actual se va a obviar, empezando desde el año; o sea
+que primero se vera si el año es igual en caso de que lo sea, el año no se colocara y luego se verificara que el mes
+sea el mismo, y asi hasta llegar hasta la parte del dia, en caso de que por ejemplo el año sea distinto, se detendra ahi y dejara todo tal cual.
+si no hay ninguna tarea disponible la seccion se eliminara.
+
+en la parte superior debe haber un top-bar con un boton que al pulsarlo muestre el panel de opciones. 
+en el panel de opciones pareceran 3 opciones:
+la primera opcion, sera para abrir el calendario, al abrirlo se abrira un modal con un calendario en el centro y en la parte superior del calendario, se mostrara el nombre
+del mes y a los lados del nombre se mostraran 2 flechas, una a la izquierda y otra a a derecha, las cuales se utilizaran para cambiar el calendario de mes.
+el cual se usara para dar una vista global de las tareas que se tienen pendiente para ese mes en especifico por lo que dentro del calendario solo
+apareceran los meses que tengan tareas asignadas. por defecto se mostrara el mes con tareas mas cercano al mes actual pero el usuario podra cambiar dicho mes pulsando las flechas.
+
+la segunda opcion, sera un boton de configuracion, al pulsarlo me llevara a una apartado donde podre configurar algunas propiedades, como: el color del fondo(tambien tendra la opcion de poner una imagen),
+el color del UI, el color del nombre las secciones donde se colocaran las task, y el color de las letras del UI y en el caso de las task: el color, el color del nombre y el color de la hora.
