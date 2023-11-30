@@ -1,0 +1,14 @@
+.task{
+    width: fit-content;
+
+    border: 2px tomato solid;
+    border-radius: 20px;
+
+    padding: 0.25rem 1rem;
+
+    display: flex;
+    flex-direction: column;
+}
+.task_date{
+    text-align: center;
+}
