@@ -1,20 +1,39 @@
-.taskList{
-    display: flex;
-    flex-flow: row wrap;
+.taskList {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit,
+            minmax(150px, 1fr));
 
     gap: 2rem;
+
+    user-select: none;
 }
-.task{
-    width: fit-content;
+
+.task {
+    width: auto;
 
     border: 2px tomato solid;
-    border-radius: 20px;
+    border-radius: 10px;
 
     padding: 0.25rem 1rem;
 
     display: flex;
     flex-direction: column;
+
+    gap: .70rem;
 }
-.task_date{
+
+.task * {
+    margin: 0%;
     text-align: center;
+    align-self: center;
+}
+
+.task_name {
+    font-size: 1rem;
+}
+
+.task_date {
+    font-size: 0.75rem;
+    color: rgba(0, 0, 0, 0.6);
 }

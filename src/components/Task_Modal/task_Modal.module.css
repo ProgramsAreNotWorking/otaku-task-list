@@ -1,0 +1,23 @@
+.modal_container{
+    position: fixed;
+    top: 0vh;
+    right: 0px;
+
+    background-color: rgba(0,0,0,.60);
+    width: 100vw;
+    height: 100vh;
+
+
+}
+.modal{
+    position:fixed;
+
+    top: 10vh;
+
+    width: 80vw;
+    height: 70vh;
+
+    border-radius: 20px;
+
+    z-index: 0;
+}

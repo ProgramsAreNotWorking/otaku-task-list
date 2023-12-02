@@ -1,0 +1,7 @@
+.App{
+    display: grid;
+
+    grid-template-rows: 4rem auto;
+
+    position: relative;
+}

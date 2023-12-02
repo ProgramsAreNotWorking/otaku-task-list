@@ -1,0 +1,42 @@
+.navigation_bar{
+    font-size: 1.2rem;
+    background-color: tomato;
+}
+
+.navigation_buttons{
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+    
+    height: 100%;
+
+    user-select: none;
+
+}
+
+.menuButton{
+    width: 3rem;
+    height: 3rem;
+
+    background-color: transparent;
+    color: aliceblue;
+
+    margin-left: 1rem;
+    border-color: aliceblue;
+    border-radius: 10px;
+}
+
+.addTaskButton {
+    width: 3rem;
+    height: 3rem;
+
+    font-size: 2rem;
+
+    background-color: transparent;
+    color: aliceblue;
+
+    margin-left: 1rem;
+    border-color: aliceblue;
+    border-radius: 50px;
+}
