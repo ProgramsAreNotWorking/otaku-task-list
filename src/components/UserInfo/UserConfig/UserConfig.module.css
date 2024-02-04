@@ -1,0 +1,15 @@
+.container{
+    display: flex;
+    gap: 1rem;
+}
+
+.settings{
+    display: flex;
+    align-items: center;
+
+}
+
+.user{
+    display: flex;
+    align-items: center;
+}
