@@ -1,7 +1,7 @@
 import React from "react";
 import "./app.css";
 import UserInfo from "./components/UserInfo/UserInfo";
-import SearchBar from "./components/SearchNCreate/SearchBar/SearchBar";
+import SearchBar from "./components/SearchNCreate/SearchBar";
 import Background from "./components/Background/Background";
 
 function App() {

@@ -41,4 +41,23 @@
 }
 .search:hover{
     background-color: #ececec;
+    cursor: pointer;
+}
+
+
+.createTaskButton {
+    display: flex;
+    position: relative;
+    align-items: center;
+}
+
+
+.createTaskButton::before {
+    position: absolute;
+    content: "         ";
+    width: 1.5rem;
+    height: 1.5rem;
+    left: 0.7rem;
+    background-color: white;
+    z-index: -1;
 }
