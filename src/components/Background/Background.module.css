@@ -1,0 +1,14 @@
+.container {
+    position: absolute;
+}
+
+.background_image {
+    z-index: -99;
+    opacity: 40%;
+
+    position: absolute;
+
+    width: 100vw;
+    height: 100vh;
+
+}

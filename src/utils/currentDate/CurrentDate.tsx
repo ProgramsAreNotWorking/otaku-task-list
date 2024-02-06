@@ -1,9 +1,14 @@
+import { useEffect, useState } from "react";
 import { months } from "../../constants/DateConstants";
 import styles from "./currentDate.module.css";
 
 export default function CurrentDate() {
-  let date = new Date();
+  const [date, setDate] = useState(new Date());
   let getTime = date.getHours() + ":" + date.getMinutes();
+
+  useEffect(() => {
+    setInterval(() => setDate(new Date()), 1000);
+  });
 
   return (
     <div className={styles.container}>

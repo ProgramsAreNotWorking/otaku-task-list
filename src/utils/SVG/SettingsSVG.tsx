@@ -3,8 +3,8 @@ export default function SettingsSVG(props:SettingsSVGProps) {
     <div className={props.className}>
       <svg
         fill="#000000"
-        width="2.2rem"
-        height="2.2rem"
+        width="3.2rem"
+        height="3.2rem"
         viewBox="0 0 512 512"
         xmlns="http://www.w3.org/2000/svg"
       >

@@ -3,8 +3,8 @@ export default function UserSVG(props:UserSVGProps) {
     <div className={props.className}>
       <svg
         viewBox="0 0 24 24"
-        width="3.4rem"
-        height="3.4rem"
+        width="4.4rem"
+        height="4.4rem"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >

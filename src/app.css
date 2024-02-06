@@ -7,17 +7,6 @@
     overflow: hidden;
 }
 
-.background_image {
-    position: relative;
-    top: -40%;
-    z-index: -1;
-    opacity: 40%;
-
-    width: 80%;
-
-    rotate: -90deg;
-}
-
 .background_image::selection {
     user-select: none;
 }

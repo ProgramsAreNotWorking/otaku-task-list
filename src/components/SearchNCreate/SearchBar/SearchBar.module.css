@@ -1,0 +1,44 @@
+.container {
+    display: flex;
+    justify-content: center;
+
+    width: 1fr;
+    height: 2.8rem;
+    margin: 1.5rem 20% 0% 20%;
+}
+
+.bar{
+    border: 0px ; 
+    border-bottom-left-radius:40px;
+    border-top-left-radius:40px;
+
+    width: 100%;
+
+    text-indent: 2rem;
+
+    background-color: #FFFFFF;
+
+    font-size: 1.2rem;
+}
+
+.bar:focus{
+    border: 0px;
+    outline: 0px;
+}
+
+.bar::placeholder{
+    color: rgba(0, 0, 0, 0.2);
+}
+
+.search{
+    border: 0px ; 
+    border-bottom-right-radius:40px;
+    border-top-right-radius:40px;
+
+    width: 4rem;
+
+    background-color: #FFFFFF;
+}
+.search:hover{
+    background-color: #ececec;
+}
