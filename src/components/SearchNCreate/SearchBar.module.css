@@ -1,10 +1,22 @@
-.container {
+.container{
+    display: flex;
+    flex-direction: column;
+
+    height: 6rem;
+    margin: 1.5rem 20% 0% 20%;
+
+    user-select: none;
+}
+
+
+.bar_container {
+    width: auto;
+    height: 2.8rem;
+
     display: flex;
     justify-content: center;
 
-    width: 1fr;
-    height: 2.8rem;
-    margin: 1.5rem 20% 0% 20%;
+    margin-bottom: 1rem;
 }
 
 .bar{
@@ -22,13 +34,13 @@
 }
 
 .bar:focus{
-    border: 0px;
-    outline: 0px;
+    outline: none;
 }
 
 .bar::placeholder{
     color: rgba(0, 0, 0, 0.2);
 }
+
 
 .search{
     border: 0px ; 
@@ -50,7 +62,6 @@
     position: relative;
     align-items: center;
 }
-
 
 .createTaskButton::before {
     position: absolute;

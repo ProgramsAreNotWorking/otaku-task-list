@@ -1,19 +1,37 @@
 import SearchSVG from "../../utils/SVG/SearcgSVG";
+import KeyEventHandler from "../../utils/KeyEventHandler";
 import AddTaskButton from "./AddTaskButton/AddTaskButton";
+import FilterTask from "./FilterTask/FilterTask";
 import styles from "./SearchBar.module.css";
+import { useRef } from "react";
 export default function SearchBar() {
+
+  const ctrlL = (e:KeyboardEvent) => e.ctrlKey && e.key === "l";
+  const ref = useRef<null | HTMLInputElement>(null);
+
+  const focusElement = () => {
+    const element = ref.current;
+    element?.focus()
+  }
+
+  KeyEventHandler(ctrlL, focusElement)
+
   return (
     <div className={styles.container}>
-      <input
-        type="text"
-        placeholder="Search Task"
-        className={styles.bar}
-      ></input>
-      <button type="submit" title="Search" className={styles.search}>
-        <SearchSVG className={styles.searchIcon} />
-      </button>
-      <AddTaskButton/>
-      
+      <div className={styles.bar_container}>
+        <input
+          ref={ref}
+          type="text"
+          id="search"
+          placeholder="Search Task"
+          className={styles.bar}
+        ></input>
+        <button type="submit" title="Search" className={styles.search}>
+          <SearchSVG className={styles.searchIcon} />
+        </button>
+        <AddTaskButton />
+      </div>
+      <FilterTask className={styles.filter}></FilterTask>
     </div>
   );
 }

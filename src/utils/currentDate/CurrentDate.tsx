@@ -8,7 +8,7 @@ export default function CurrentDate() {
 
   useEffect(() => {
     setInterval(() => setDate(new Date()), 1000);
-  });
+  }, []);
 
   return (
     <div className={styles.container}>

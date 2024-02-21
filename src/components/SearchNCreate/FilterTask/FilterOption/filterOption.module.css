@@ -1,0 +1,20 @@
+.option {
+    width: 100%;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+    background-color: rgba(240, 242, 243, 1);
+
+    border: none;
+
+    margin: 0px;
+
+    text-align: left;
+
+    font-size: 0.8rem;
+}
+
+.option:hover{
+    background-color: rgb(206, 215, 219);
+
+    cursor: pointer;
+}
