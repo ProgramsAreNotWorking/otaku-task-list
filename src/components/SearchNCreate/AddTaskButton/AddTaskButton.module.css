@@ -5,7 +5,7 @@
     margin-left: 0.5rem;
 }
 
-.circle{
+.circle {
     position: relative;
     background-color: #3760C9;
     border-radius: 30px;
@@ -14,12 +14,12 @@
     height: 3rem;
 }
 
-.circle:hover{
+.circle:hover {
     background-color: #173b96;
     cursor: pointer;
 }
 
-.circle::after{
+.circle::after {
     display: block;
 
     position: absolute;
@@ -35,7 +35,7 @@
     background-color: white;
 }
 
-.circle::before{
+.circle::before {
     display: block;
 
     position: absolute;
