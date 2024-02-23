@@ -3,14 +3,14 @@ import styles from "./filterTask.module.css";
 import FilterOption from "./FilterOption/FilterOption";
 import DirectionArrowSVG from "../../../utils/SVG/DownArrowSVG";
 import { filter } from "../../../customTypes/filter";
-import { Filter } from "../../../contexts/filterContext";
+import { FilterContext } from "../../../contexts/filterContext";
 
 export default function FilterTask(props: filterTaskProps) {
 
   const [optionsExpanded, setOptionsExpanded] = useState(false);
   const [filterSelected, setFilterSelected] = useState<filter>("All");
 
-  const [filterValue, setFilterValue] = useContext(Filter);
+  const [filterValue, setFilterValue] = useContext(FilterContext);
 
   const selectFilter = (n: filter) => {
     setFilterSelected(n);

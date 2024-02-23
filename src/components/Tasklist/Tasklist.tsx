@@ -2,11 +2,11 @@ import { useContext } from "react";
 import { task } from "../../customTypes/task";
 import Task from "../Task/Task";
 import styles from "./Tasklist.module.css";
-import { Filter } from "../../contexts/filterContext";
+import { FilterContext } from "../../contexts/filterContext";
 
 export default function Tasklist(props: tasklistProps) {
 
-  const [filterValue, setFilterValue] = useContext(Filter);
+  const [filterValue, setFilterValue] = useContext(FilterContext);
 
   switch (filterValue) {
     case "All":
