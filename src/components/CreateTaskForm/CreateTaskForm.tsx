@@ -77,6 +77,7 @@ export default function CreateTaskForm(props: createTaskFormProps) {
             id="name"
             placeholder="task name"
             onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
             value={formik.values.name}
           />
 
@@ -92,6 +93,7 @@ export default function CreateTaskForm(props: createTaskFormProps) {
             id="description"
             placeholder="Description"
             onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
             value={formik.values.description}
           ></textarea>
 
@@ -102,6 +104,7 @@ export default function CreateTaskForm(props: createTaskFormProps) {
             name="date"
             id="date"
             onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
             value={formik.values.date}
           />
 
@@ -111,6 +114,7 @@ export default function CreateTaskForm(props: createTaskFormProps) {
             name="time"
             id="time"
             onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
             value={formik.values.time}
           />
           <button type="submit">Create Task</button>

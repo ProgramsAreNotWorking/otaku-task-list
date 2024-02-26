@@ -1,10 +1,9 @@
 tengo que hacer que las tareas se ordenen segun su fecha, o sea, que se creen subsecciones
 donde se alojaran todas las tareas con la misma fecha.
 
-tengo que terminar el sistema de creacion de tarea, mas especificamente
-tengo que hacer que al dar click sobre el boton de crear tarea en lugar de crearlas directamente
-me abra un modal donde pueda elegir las diferentes opciones de configaracion de las tareas.
-fecha, nombre y descripcion.
+tengo que terminar el modal, agregandole estilos y la opcion de borrar tareas o marcarlas como 
+terminadas en caso de que me encuentre editando una tarea ya existente, tambien debo colocar 
+un ID a las tareas.
 
 al hacer click sobre una tarea, deberia de abrirse un modal que me permita reconfigurar
 la informacion de esa tarea, y en caso de ser necesario eliminarla.
