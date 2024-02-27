@@ -18,3 +18,13 @@
     top: 10%;
     right: 10%;
 }
+
+.form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.form_optionContainer{
+    display: flex;
+    flex-direction: column;
+}

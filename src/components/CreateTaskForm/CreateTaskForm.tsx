@@ -3,9 +3,13 @@ import { task } from "../../customTypes/task";
 import { useContext } from "react";
 import { ManageTaskContext } from "../../contexts/taskContext";
 import styles from "./CreateTaskForm.module.css";
+import Input from "../../utils/FormElements/Input";
+import TextArea from "../../utils/FormElements/TextArea";
 
 export default function CreateTaskForm(props: createTaskFormProps) {
   const [addTask, removeTask] = useContext(ManageTaskContext);
+
+  type colorsTask = "#38A3DF"|"#37D162"|"D6D93F"|"CA3333";
 
   type formParameter = {
     name: string;
@@ -14,7 +18,7 @@ export default function CreateTaskForm(props: createTaskFormProps) {
     time: string;
   };
 
-  const validate = (value:formParameter) => {
+  const validate = (value: formParameter) => {
     const errors = {
       name: "",
       description: "",
@@ -35,10 +39,10 @@ export default function CreateTaskForm(props: createTaskFormProps) {
       errors.date = "Date is required";
     }
 
-    if(errors.date) return errors;
-    if(errors.name) return errors;
-    if(errors.description) return errors;
-    if(errors.time) return errors;
+    if (errors.date) return errors;
+    if (errors.name) return errors;
+    if (errors.description) return errors;
+    if (errors.time) return errors;
   };
 
   const formik = useFormik({
@@ -47,8 +51,10 @@ export default function CreateTaskForm(props: createTaskFormProps) {
       description: "",
       date: "",
       time: "",
+      color:"#38A3DF",
       finished: false,
-    },validate,
+    },
+    validate,
     onSubmit: (value) => {
       const newDate = new Date(value.date + " " + value.time);
 
@@ -62,63 +68,84 @@ export default function CreateTaskForm(props: createTaskFormProps) {
       addTask(newTask);
 
       props.closeModal(false);
-    }
+    },
   });
+
+  const modal = () => props.closeModal(false);
 
   return (
     <div className={styles.modalContainer}>
       <div className={styles.modal}>
-        <form onSubmit={formik.handleSubmit}>
-          <label htmlFor="name">Name</label>
-          {formik.errors.name ? <p>{formik.errors.name}</p> : <></>}
-          <input
+        <form className={styles.form} onSubmit={formik.handleSubmit}>
+          <Input
             type="text"
-            name="name"
             id="name"
-            placeholder="task name"
-            onChange={formik.handleChange}
+            placeholder="Task name"
+            label="Name"
             onBlur={formik.handleBlur}
+            onChange={formik.handleChange}
             value={formik.values.name}
+            onError={
+              formik.errors.name && formik.touched.name ? (
+                <p>{formik.errors.name}</p>
+              ) : (
+                <></>
+              )
+            }
           />
 
-          <label htmlFor="description">Description</label>
-          {formik.errors.finished ? <p>debes manejar el finished</p> : <></>}
-          {formik.errors.description ? (
-            <p>{formik.errors.description}</p>
-          ) : (
-            <></>
-          )}
-          <textarea
-            name="description"
+          <TextArea
             id="description"
+            label="Description"
             placeholder="Description"
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             value={formik.values.description}
-          ></textarea>
-
-          <label htmlFor="date">Date</label>
-          {formik.errors.date ? <p>{formik.errors.date}</p> : <></>}
-          <input
-            type="date"
-            name="date"
-            id="date"
-            onChange={formik.handleChange}
-            onBlur={formik.handleBlur}
-            value={formik.values.date}
+            onError={
+              formik.errors.description && formik.touched.description ? (
+                <p>{formik.errors.description}</p>
+              ) : (
+                <></>
+              )
+            }
           />
 
-          <label htmlFor="time">Time</label>
-          <input
-            type="time"
-            name="time"
-            id="time"
-            onChange={formik.handleChange}
+          <Input
+            type="date"
+            id="date"
+            label="Set date"
             onBlur={formik.handleBlur}
+            onChange={formik.handleChange}
+            value={formik.values.date}
+            onError={
+              formik.errors.date && formik.touched.date ? (
+                <p>{formik.errors.date}</p>
+              ) : (
+                <></>
+              )
+            }
+          />
+
+          <Input
+            type="time"
+            id="time"
+            label="Time"
+            onBlur={formik.handleBlur}
+            onChange={formik.handleChange}
             value={formik.values.time}
+            onError={
+              formik.errors.time && formik.touched.time ? (
+                <p>{formik.errors.time}</p>
+              ) : (
+                <></>
+              )
+            }
           />
           <button type="submit">Create Task</button>
         </form>
+        <button type="button" onClick={modal}>
+          X
+        </button>
       </div>
     </div>
   );
