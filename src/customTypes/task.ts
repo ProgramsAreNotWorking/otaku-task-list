@@ -1,8 +1,11 @@
-type task = {
-    name: string;
-    date: Date;
-    description: string;
-    finished: boolean;
-}
+import { colors } from "./colors";
 
-export type { task};
+type task = {
+  name: string;
+  date: Date;
+  description: string;
+  finished: boolean;
+  color: colors;
+};
+
+export type { task };

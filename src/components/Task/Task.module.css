@@ -1,7 +1,7 @@
 .container {
     height: 5.9rem;
     min-width: 8rem;
-    background-color: #38A3DF;
+    /* background-color: #38A3DF; */
     border-radius: 20px;
     padding-left: 1rem;
     display: grid;

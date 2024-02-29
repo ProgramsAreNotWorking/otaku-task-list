@@ -6,7 +6,7 @@ import { FilterContext } from "../../contexts/filterContext";
 
 export default function Tasklist(props: tasklistProps) {
 
-  const [filterValue, setFilterValue] = useContext(FilterContext);
+  const [filterValue] = useContext(FilterContext);
 
   switch (filterValue) {
     case "All":
@@ -17,7 +17,8 @@ export default function Tasklist(props: tasklistProps) {
               name={e.name}
               date={e.date}
               finished={e.finished}
-              description={e.description}
+                color={e.color}
+                description={e.description}
             />
           ))}
         </div>
@@ -32,6 +33,7 @@ export default function Tasklist(props: tasklistProps) {
                 name={e.name}
                 date={e.date}
                 finished={e.finished}
+                color={e.color}
                 description={e.description}
               />
             ) : (
@@ -51,6 +53,7 @@ export default function Tasklist(props: tasklistProps) {
                 date={e.date}
                 finished={e.finished}
                 description={e.description}
+                color={e.color}
               />
             ) : (
               <></>
@@ -69,6 +72,7 @@ export default function Tasklist(props: tasklistProps) {
                 date={e.date}
                 finished={e.finished}
                 description={e.description}
+                color={e.color}
               />
             ) : (
               <></>

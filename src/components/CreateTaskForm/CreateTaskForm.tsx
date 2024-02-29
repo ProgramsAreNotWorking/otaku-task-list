@@ -5,20 +5,21 @@ import { ManageTaskContext } from "../../contexts/taskContext";
 import styles from "./CreateTaskForm.module.css";
 import Input from "../../utils/FormElements/Input";
 import TextArea from "../../utils/FormElements/TextArea";
+import Select from "../../utils/FilterTask/Select";
+import { colors } from "../../customTypes/colors";
+import Button from "../../utils/Button/Button";
 
 export default function CreateTaskForm(props: createTaskFormProps) {
   const [addTask, removeTask] = useContext(ManageTaskContext);
 
-  type colorsTask = "#38A3DF"|"#37D162"|"D6D93F"|"CA3333";
-
-  type formParameter = {
+  type validationParameters = {
     name: string;
     description: string;
     date: string;
     time: string;
   };
 
-  const validate = (value: formParameter) => {
+  const validate = (value: validationParameters) => {
     const errors = {
       name: "",
       description: "",
@@ -51,7 +52,7 @@ export default function CreateTaskForm(props: createTaskFormProps) {
       description: "",
       date: "",
       time: "",
-      color:"#38A3DF",
+      color: "#38A3DF" as colors,
       finished: false,
     },
     validate,
@@ -63,6 +64,7 @@ export default function CreateTaskForm(props: createTaskFormProps) {
         description: value.description,
         finished: value.finished,
         date: newDate,
+        color:value.color
       };
 
       addTask(newTask);
@@ -143,9 +145,9 @@ export default function CreateTaskForm(props: createTaskFormProps) {
           />
           <button type="submit">Create Task</button>
         </form>
-        <button type="button" onClick={modal}>
+        <Button color="danger" onClick={modal}>
           X
-        </button>
+        </Button>
       </div>
     </div>
   );

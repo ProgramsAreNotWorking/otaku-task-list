@@ -1,13 +1,14 @@
 import { useState } from "react";
 import styles from "./Task.module.css";
+import { task } from "../../customTypes/task";
 
-export default function Task(props: taskProps) {
+export default function Task(props: task) {
   const showDate = `${props.date.getHours()} : ${props.date.getMinutes()}`;
 
   const [checked, setChecked] = useState(props.finished);
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} style={{backgroundColor:props.color}}>
       <h3 className={styles.taskName}>{props.name}</h3>
       <p className={styles.date}>{showDate}</p>
       <p className={styles.description}>{props.description}</p>
@@ -50,9 +51,13 @@ export default function Task(props: taskProps) {
   );
 }
 
-interface taskProps {
-  name: string;
-  date: Date;
-  description: string;
-  finished: boolean;
-}
+// interface taskProps {
+//   name: string;
+//   date: Date;
+//   description: string;
+//   finished: boolean;
+//   color?:colors
+// }
+// Task.defaultProps = {
+//   color:"#38A3DF"
+// }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./app.css";
 import UserInfo from "./components/UserInfo/UserInfo";
 import SearchBar from "./components/SearchNCreate/SearchBar";
@@ -10,18 +10,10 @@ import { FilterContext } from "./contexts/filterContext";
 import { ManageTaskContext } from "./contexts/taskContext";
 
 function App() {
-  const myTask: task = {
-    name: "",
-    description: "",
-    date: new Date(),
-    finished: false,
-  };
-
   const [taskList, setTaskList] = useState<task[]>([]);
 
   const addTask = (newTask: task) => {
     setTaskList([...taskList, newTask]);
-    console.log(taskList)
   };
 
   const removeTask = (removeTask: task) => {
