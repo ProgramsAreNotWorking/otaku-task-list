@@ -51,13 +51,7 @@ export default function Task(props: task) {
   );
 }
 
-// interface taskProps {
-//   name: string;
-//   date: Date;
-//   description: string;
-//   finished: boolean;
-//   color?:colors
-// }
-// Task.defaultProps = {
-//   color:"#38A3DF"
-// }
+
+Task.defaultProps = {
+  color:"#38A3DF"
+}

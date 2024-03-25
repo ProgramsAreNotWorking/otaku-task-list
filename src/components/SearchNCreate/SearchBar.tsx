@@ -3,7 +3,7 @@ import KeyEventHandler from "../../utils/KeyEventHandler";
 import AddTaskButton from "./AddTaskButton/AddTaskButton";
 import styles from "./SearchBar.module.css";
 import { useContext, useRef } from "react";
-import Select from "../../utils/FilterTask/Select";
+import Select from "../../utils/Select/Select";
 import { FilterContext } from "../../contexts/filterContext";
 import { filter } from "../../customTypes/filter";
 export default function SearchBar() {

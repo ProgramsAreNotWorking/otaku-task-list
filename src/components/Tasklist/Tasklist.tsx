@@ -5,7 +5,6 @@ import styles from "./Tasklist.module.css";
 import { FilterContext } from "../../contexts/filterContext";
 
 export default function Tasklist(props: tasklistProps) {
-
   const [filterValue] = useContext(FilterContext);
 
   switch (filterValue) {
@@ -17,8 +16,10 @@ export default function Tasklist(props: tasklistProps) {
               name={e.name}
               date={e.date}
               finished={e.finished}
-                color={e.color}
-                description={e.description}
+              color={e.color}
+              description={e.description}
+              ID={e.ID}
+              key={e.ID}
             />
           ))}
         </div>
@@ -35,6 +36,8 @@ export default function Tasklist(props: tasklistProps) {
                 finished={e.finished}
                 color={e.color}
                 description={e.description}
+                ID={e.ID}
+                key={e.ID}
               />
             ) : (
               <></>
@@ -54,6 +57,8 @@ export default function Tasklist(props: tasklistProps) {
                 finished={e.finished}
                 description={e.description}
                 color={e.color}
+                ID={e.ID}
+                key={e.ID}
               />
             ) : (
               <></>
@@ -73,6 +78,8 @@ export default function Tasklist(props: tasklistProps) {
                 finished={e.finished}
                 description={e.description}
                 color={e.color}
+                ID={e.ID}
+                key={e.ID}
               />
             ) : (
               <></>

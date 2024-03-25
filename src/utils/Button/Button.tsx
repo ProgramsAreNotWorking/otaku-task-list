@@ -1,3 +1,5 @@
+import React from "react";
+import { colors } from "../../customTypes/colors";
 import "./Button.css";
 
 export default function Button(props: buttonProps) {
@@ -5,8 +7,8 @@ export default function Button(props: buttonProps) {
     return (
       <div className={props.className}>
         <button
-          type="button"
-          className={`button ${props.shape} ${props.className}`}
+          type={props.type}
+          className={`button ${props.shape} ${props.color} ${props.className}`}
           style={{ backgroundColor: props.ownColor }}
           onClick={props.onClick}
         >
@@ -19,7 +21,7 @@ export default function Button(props: buttonProps) {
   return (
     <div className={props.className}>
       <button
-        type="button"
+        type={props.type}
         className={`button ${props.shape} ${props.color}`}
         onClick={props.onClick}
       >
@@ -31,7 +33,8 @@ export default function Button(props: buttonProps) {
 
 interface buttonProps {
   className?: string;
-  children?: string;
+  type:"button" | "submit" | "reset" | undefined
+  children?: React.ReactNode;
   onClick?:React.MouseEventHandler<HTMLButtonElement> | undefined
   shape?: "circle" | "rectangle" | "border";
   color?: "danger" | "primary" | "white";
@@ -40,6 +43,7 @@ interface buttonProps {
 
 Button.defaultProps = {
   className: "",
+  type:"button",
   children:"",
   shape: "rectangle",
   color: "primary",

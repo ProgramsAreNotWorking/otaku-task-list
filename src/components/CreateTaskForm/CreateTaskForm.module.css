@@ -21,10 +21,32 @@
 
 .form {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 5rem 1fr 7rem;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 1rem;
+    gap: 2rem;
 }
 
-.form_optionContainer{
-    display: flex;
-    flex-direction: column;
+.form_name {
+    grid-row: 1/2;
+    grid-column: 1/5;
+}
+
+.form_description {
+    grid-row: 2/3;
+    grid-column: 1/5;
+}
+
+.submit {
+    width: 16rem;
+    height: 4rem;
+}
+
+.exit{
+    width: 2rem;
+    height: 2rem;
+    position: absolute;
+    top: .6rem;
+    right: .6rem;
+
 }

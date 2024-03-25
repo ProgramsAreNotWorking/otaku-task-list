@@ -3,11 +3,11 @@ import { task } from "../../customTypes/task";
 import { useContext } from "react";
 import { ManageTaskContext } from "../../contexts/taskContext";
 import styles from "./CreateTaskForm.module.css";
-import Input from "../../utils/FormElements/Input";
-import TextArea from "../../utils/FormElements/TextArea";
-import Select from "../../utils/FilterTask/Select";
+import Input from "../../utils/FormElements/Input/Input";
+import TextArea from "../../utils/FormElements/TextArea/TextArea";
 import { colors } from "../../customTypes/colors";
 import Button from "../../utils/Button/Button";
+import ColorSelect from "./ColorSelect/ColorSelect";
 
 export default function CreateTaskForm(props: createTaskFormProps) {
   const [addTask, removeTask] = useContext(ManageTaskContext);
@@ -64,7 +64,8 @@ export default function CreateTaskForm(props: createTaskFormProps) {
         description: value.description,
         finished: value.finished,
         date: newDate,
-        color:value.color
+        color: value.color,
+        ID:`${"string"}-${"string"}-${"string"}-${"string"}-${"string"}`,
       };
 
       addTask(newTask);
@@ -80,6 +81,7 @@ export default function CreateTaskForm(props: createTaskFormProps) {
       <div className={styles.modal}>
         <form className={styles.form} onSubmit={formik.handleSubmit}>
           <Input
+          className={styles.form_name}
             type="text"
             id="name"
             placeholder="Task name"
@@ -103,6 +105,7 @@ export default function CreateTaskForm(props: createTaskFormProps) {
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             value={formik.values.description}
+            className={styles.form_description}
             onError={
               formik.errors.description && formik.touched.description ? (
                 <p>{formik.errors.description}</p>
@@ -110,6 +113,12 @@ export default function CreateTaskForm(props: createTaskFormProps) {
                 <></>
               )
             }
+          />
+          <ColorSelect
+          className={styles.form_optionContainer}
+            label="Color"
+            colors={["#38A3DF", "#37D162", "#D6D93F", "#CA3333"]}
+            onChange={(e:colors) => formik.values.color = e}
           />
 
           <Input
@@ -143,9 +152,9 @@ export default function CreateTaskForm(props: createTaskFormProps) {
               )
             }
           />
-          <button type="submit">Create Task</button>
+          <Button className={styles.submit} type="submit" color="primary">Create Task</Button>
         </form>
-        <Button color="danger" onClick={modal}>
+        <Button className={styles.exit} color="danger" shape="circle" onClick={modal}>
           X
         </Button>
       </div>

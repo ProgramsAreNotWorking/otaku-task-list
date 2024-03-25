@@ -1,19 +1,23 @@
 import React from "react";
+import styles from "./TextArea.module.css"
 
 export default function TextArea(props: textAreaProps) {
   return (
-    <div>
-      <div>
-        <label htmlFor={props.id}>{props.label}</label>
+    <div className={props.className}>
+      <div className={styles.label_container}>
+        <label className={styles.label} htmlFor={props.id}>{props.label}</label>
         {props.onError}
       </div>
       <textarea
+      className={styles.textarea}
         name={props.id}
         id={props.id}
         placeholder="Task Name"
         onChange={props.onChange}
         onBlur={props.onBlur}
         value={props.value}
+        rows={8}
+        cols={108}
       ></textarea>
     </div>
   );
@@ -27,4 +31,9 @@ interface textAreaProps {
   onChange: React.ChangeEventHandler<HTMLTextAreaElement>;
   onBlur: React.ChangeEventHandler<HTMLTextAreaElement>;
   value: string | number | undefined | readonly string[];
+  className:string
+}
+
+TextArea.defaultProps = {
+  className:""
 }

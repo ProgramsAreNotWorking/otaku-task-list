@@ -1,0 +1,27 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    font-size: 2rem;
+}
+
+.colorContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+
+}
+
+.color {
+    width: 3rem;
+    height: 3rem;
+}
+
+.colorSelected {
+    position: absolute;
+
+    background-color: rgb(15, 76, 129);
+    width: .7rem;
+    height: .7rem;
+    border-radius: 20rem;
+}

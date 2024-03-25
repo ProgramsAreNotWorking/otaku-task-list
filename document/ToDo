@@ -1,15 +1,4 @@
 !!!!!!!PRIORIDAD:
-debo crear un componente "selector de colores"
-para elegir los colores de las tareas. El selector
-debe funcionar como el menu desplegable a la hora de 
-parsar los datos de cual color fue seleccionado
-pero no debe ser expancible, todos los colores disponibles
-deben de estar a la vista desde el inicio.
-
-Debo terminar de estilizar el modal la opcion de 
-borrar tareas en caso de que meencuentre editando 
-una tarea ya existente.
-
 
 tengo que hacer que las tareas se ordenen segun su fecha, o sea, que se creen subsecciones
 donde se alojaran todas las tareas con la misma fecha.
