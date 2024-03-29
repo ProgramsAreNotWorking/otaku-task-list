@@ -1,95 +1,22 @@
-import { useContext } from "react";
-import { task } from "../../customTypes/task";
 import Task from "../Task/Task";
+import { filter } from "../../customTypes/filter";
+import { getTaskData } from "../../functions/getTaskData";
 import styles from "./Tasklist.module.css";
-import { FilterContext } from "../../contexts/filterContext";
+import classTask from "../../Classes/Task";
 
-export default function Tasklist(props: tasklistProps) {
-  const [filterValue] = useContext(FilterContext);
-
-  switch (filterValue) {
-    case "All":
-      return (
-        <div className={styles.tasklist}>
-          {props.tasks.map((e) => (
-            <Task
-              name={e.name}
-              date={e.date}
-              finished={e.finished}
-              color={e.color}
-              description={e.description}
-              ID={e.ID}
-              key={e.ID}
-            />
-          ))}
-        </div>
-      );
-
-    case "ToDo":
-      return (
-        <div className={styles.tasklist}>
-          {props.tasks.map((e) =>
-            !e.finished ? (
-              <Task
-                name={e.name}
-                date={e.date}
-                finished={e.finished}
-                color={e.color}
-                description={e.description}
-                ID={e.ID}
-                key={e.ID}
-              />
-            ) : (
-              <></>
-            )
-          )}
-        </div>
-      );
-
-    case "Finished":
-      return (
-        <div className={styles.tasklist}>
-          {props.tasks.map((e) =>
-            e.finished ? (
-              <Task
-                name={e.name}
-                date={e.date}
-                finished={e.finished}
-                description={e.description}
-                color={e.color}
-                ID={e.ID}
-                key={e.ID}
-              />
-            ) : (
-              <></>
-            )
-          )}
-        </div>
-      );
-
-    case "Today":
-      return (
-        <div className={styles.tasklist}>
-          {props.tasks.map((e) =>
-            e.date.getDate() === new Date().getDate() ? (
-              <Task
-                name={e.name}
-                date={e.date}
-                finished={e.finished}
-                description={e.description}
-                color={e.color}
-                ID={e.ID}
-                key={e.ID}
-              />
-            ) : (
-              <></>
-            )
-          )}
-        </div>
-      );
-  }
+export default function TaskList(props: taskListProps) {
+  return (
+    <div className={styles.tasklist}>
+      {props.taskList.map((task) =>
+        props.filterValue === "All"? <Task task={task}/>: getTaskData(task).map((data) =>
+          data === props.filterValue ? <Task task={task} /> : <></>
+        )
+      )}
+    </div>
+  );
 }
 
-interface tasklistProps {
-  tasks: task[];
+interface taskListProps {
+  taskList: classTask[];
+  filterValue: filter;
 }

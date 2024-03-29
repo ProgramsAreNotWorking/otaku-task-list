@@ -1,4 +1,11 @@
-!!!!!!!PRIORIDAD:
+!!!!!!!PRIORIDAD:debo refactoriazar el codigo de los filtros y las lista de tareas
+los filtros y el buscador deben de formar parte de las lista de tareasm y esta
+debe ser la unica encargada de gestionar las tareas, las unica funcion de app de ser
+mostrar las vistas. y no gestionar alguna de ellas.
+
+debo poder editar las tareas, y cambiar propiedades como
+si esta terminada o el color
+
 
 tengo que hacer que las tareas se ordenen segun su fecha, o sea, que se creen subsecciones
 donde se alojaran todas las tareas con la misma fecha.

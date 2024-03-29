@@ -1,6 +1,8 @@
 import { createContext } from "react";
-import { task } from "../customTypes/task";
+import Task from "../Classes/Task";
 
-const ManageTaskContext = createContext([(newTask:task)=>{}, (newTask:task) =>{}]);
+type TaskManagerFuction = (newTask:Task) => void
+
+const ManageTaskContext = createContext<TaskManagerFuction[]>([]);
 
 export {ManageTaskContext}

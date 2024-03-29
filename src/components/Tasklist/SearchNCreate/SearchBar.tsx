@@ -1,12 +1,11 @@
-import SearchSVG from "../../utils/SVG/SearcgSVG";
-import KeyEventHandler from "../../utils/KeyEventHandler";
+import SearchSVG from "../../../utils/SVG/SearcgSVG";
+import KeyEventHandler from "../../../utils/KeyEventHandler";
 import AddTaskButton from "./AddTaskButton/AddTaskButton";
 import styles from "./SearchBar.module.css";
-import { useContext, useRef } from "react";
-import Select from "../../utils/Select/Select";
-import { FilterContext } from "../../contexts/filterContext";
-import { filter } from "../../customTypes/filter";
-export default function SearchBar() {
+import { useRef } from "react";
+import Select from "../../../utils/Select/Select";
+import { filter } from "../../../customTypes/filter";
+export default function SearchBar(props:searchBarProps) {
   const ctrlL = (e: KeyboardEvent) => e.ctrlKey && e.key === "l";
   const ref = useRef<null | HTMLInputElement>(null);
 
@@ -17,10 +16,8 @@ export default function SearchBar() {
 
   KeyEventHandler(ctrlL, focusElement);
 
-  const [filterValue, setFilterValue] = useContext(FilterContext);
-
   const selectHandler = (e:filter) => {
-    setFilterValue(e);
+    props.setFilterValue(e);
   }
 
   return (
@@ -45,4 +42,8 @@ export default function SearchBar() {
       ></Select>
     </div>
   );
+}
+
+interface searchBarProps{
+  setFilterValue:   React.Dispatch<React.SetStateAction<filter>>
 }

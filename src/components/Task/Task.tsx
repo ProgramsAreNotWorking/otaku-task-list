@@ -1,17 +1,27 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./Task.module.css";
-import { task } from "../../customTypes/task";
+import classTask from "../../Classes/Task";
+import TaskForm from "../CreateTaskForm/TaskForm";
 
-export default function Task(props: task) {
-  const showDate = `${props.date.getHours()} : ${props.date.getMinutes()}`;
+export default function Task(props: taskProps) {
+  const showDate = `${props.task.date.getHours()} : ${props.task.date.getMinutes()}`;
 
-  const [checked, setChecked] = useState(props.finished);
+  const [checked, setChecked] = useState(props.task.finished);
+  const [modal, setModal] = useState(false);
+
+  useEffect(() => {
+    props.task.finished = checked;
+  })
 
   return (
-    <div className={styles.container} style={{backgroundColor:props.color}}>
-      <h3 className={styles.taskName}>{props.name}</h3>
+    <div
+    onClick={() => {setModal(true)}}
+      className={styles.container}
+      style={{ backgroundColor: props.task.color }}
+    >
+      <h3 className={styles.taskName}>{props.task.name}</h3>
       <p className={styles.date}>{showDate}</p>
-      <p className={styles.description}>{props.description}</p>
+      <p className={styles.description}>{props.task.description}</p>
       <div
         onClick={() => setChecked(!checked)}
         className={styles.checkboxContainer}
@@ -19,7 +29,7 @@ export default function Task(props: task) {
         <div className={styles.checkbox}>
           {checked ? (
             <svg
-            className={styles.check}
+              className={styles.check}
               viewBox="0 0 24 24"
               fill="none"
               width="2rem"
@@ -47,11 +57,11 @@ export default function Task(props: task) {
           )}
         </div>
       </div>
+      {modal && <TaskForm closeModal={setModal}/>}
     </div>
   );
 }
 
-
-Task.defaultProps = {
-  color:"#38A3DF"
+interface taskProps {
+  task: classTask;
 }

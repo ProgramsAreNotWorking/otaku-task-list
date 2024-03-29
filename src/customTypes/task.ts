@@ -1,4 +1,5 @@
-import { UUID } from "crypto";
+
+import Task from "../Classes/Task";
 import { colors } from "./colors";
 
 type task = {
@@ -7,7 +8,7 @@ type task = {
   description: string;
   finished: boolean;
   color: colors;
-  ID:UUID
+  ID:number
 };
 
 export type { task };
