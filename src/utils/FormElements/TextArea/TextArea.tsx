@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styles from "./TextArea.module.css"
 
 export default function TextArea(props: textAreaProps) {
@@ -17,7 +17,7 @@ export default function TextArea(props: textAreaProps) {
         onBlur={props.onBlur}
         value={props.value}
         rows={8}
-        cols={108}
+        cols={101}
       ></textarea>
     </div>
   );
