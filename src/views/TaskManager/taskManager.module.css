@@ -3,6 +3,8 @@
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 6rem 1fr;
 
+    user-select: none;
+
     height: 100vh;
     width: 100vw
 }
@@ -19,6 +21,16 @@
 .userInfo h2, .userInfo p{
     margin: 0%;
     padding: 0%;
+}
+
+.userAvatar{
+    border-radius: 30rem;
+    width: 4rem;
+    height: 4rem;
+}
+
+.userAvatar:hover{
+    cursor: pointer;
 }
 
 .settings{
