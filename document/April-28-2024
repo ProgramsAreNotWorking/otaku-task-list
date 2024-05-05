@@ -1,0 +1,3 @@
+Hoy estuve trabajando con el componente TaskManager, mas especificamente con el TaskListManager el cual fue
+creado recientemente y cuya funcion contener los componentes que se usaran para tranajar con las tareas
+como: el filterTask, o el searchBar. los cuales se usaran como metodos para filtrar las tareas .

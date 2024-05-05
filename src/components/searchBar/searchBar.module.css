@@ -1,0 +1,39 @@
+.container {
+    display: flex;
+    justify-content: center;
+}
+
+.bar {
+    width: 58%;
+    height: 2rem;
+
+    border: 0.2rem solid transparent;
+    border-radius: 2rem;
+
+    padding-left: 2rem;
+
+    font-size: 1.2rem;
+
+    user-select: none;
+
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.bar:focus{
+    border: 0.2rem solid transparent;
+}
+
+.iconContainer{
+    position: relative;
+}
+
+.icon {
+    position: absolute;
+    height: 2.1rem;
+    
+    right: 0rem;
+    top: 0rem;
+
+    /* padding-right: 2rem; */
+    padding: 0.2rem 2rem 0.2rem 0rem;
+}

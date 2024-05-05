@@ -1,8 +1,8 @@
 import styles from "./searchIcon.module.css";
-export default function SearchIcon() {
+export default function SearchIcon(props:searchIconProps) {
   return (
     <div className={styles.container}>
-      <svg viewBox="0 0 24 24" fill="none" width={24} xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 24 24" fill="none" width={24} className={props.className} xmlns="http://www.w3.org/2000/svg">
         <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
         <g
           id="SVGRepo_tracerCarrier"
@@ -16,7 +16,7 @@ export default function SearchIcon() {
             <path
               id="Vector"
               d="M15 15L21 21M10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10C17 13.866 13.866 17 10 17Z"
-              stroke="#000000"
+              stroke="#00000099"
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -26,4 +26,8 @@ export default function SearchIcon() {
       </svg>
     </div>
   );
+}
+
+interface searchIconProps{
+  className?:string
 }

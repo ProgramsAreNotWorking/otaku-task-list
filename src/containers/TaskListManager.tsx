@@ -1,41 +1,49 @@
-import keyEventHandler from "../scripts/keyEventHandler";
-import SearchIcon from "../utils/searchIcon/SearchIcon";
+import { useState } from "react";
+import SearchBar from "../components/searchBar/SearchBar";
 import styles from "./taskListManager.module.css";
-import {  useRef } from "react";
+import { task } from "../customtypes/taskCustomtypes";
+import FilterSelectorExpansible from "../components/filterSelector/FilterSelector";
 export default function TaskListManager() {
+  let task: task = {
+    name: "name",
+    description: "adasd",
+    date: Date(),
+    finished: false,
+  };
+  let task2: task = {
+    name: "word",
+    description: "adasd",
+    date: Date(),
+    finished: false,
+  };
+  let task3: task = {
+    name: "world",
+    description: "adasd",
+    date: Date(),
+    finished: true,
+  };
 
-    const ctrlL = (e: KeyboardEvent) => e.ctrlKey && e.key === "l";
-    const ref = useRef<null | HTMLInputElement>(null);
+  const [tasksList, setTasksList] = useState<task[]>([task, task2, task3]); //original task list
 
-    const focusElement = () => {
-      const element = ref.current;
-      element?.focus();
-    };
-  
-    keyEventHandler(ctrlL, focusElement);
+  const [tasksListBarReference, setTasksListBarReference] = useState(tasksList); //task list filter by the bar
 
-    return (
-        <div className="container">
-            <div className={styles.container}>
-                <div className={styles.bar_container}>
-                    <input
-                        ref={ref}
-                        type="text"
-                        id="search"
-                        placeholder="Search Task"
-                        className={styles.bar}
-                    ></input>
-                    <button type="submit" title="Search" className={styles.search}>
-                        <SearchIcon />
-                    </button>
-                </div>
-            </div>
-            <div className="filter">
-                <p>aqui se filtraran las tareas basado en cirtos criterios</p>
-            </div>
-            <div className="tasklist">
-                <p>aqui se van a en listar las tareas</p>
-            </div>
-        </div>
-    )
+  const [tasksListReference, setTasksListReference] = useState(tasksList); //task list filter by the filter
+
+  return (
+    <div className="container">
+      <SearchBar sendResult={setTasksListBarReference} reference={tasksList} />
+      <div className="filter">
+        <FilterSelectorExpansible
+          sendResult={setTasksListReference}
+          reference={tasksListBarReference}
+        />
+      </div>
+      <div className="tasklist">
+        <p> here listed tasks will be showed </p>
+        {tasksListReference.map((task) => (
+          <p children={task.name}></p>
+        ))}
+      </div>
+    </div>
+  );
 }
