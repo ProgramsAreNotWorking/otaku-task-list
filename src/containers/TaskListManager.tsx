@@ -1,8 +1,10 @@
 import { useState } from "react";
 import SearchBar from "../components/searchBar/SearchBar";
 import styles from "./taskListManager.module.css";
-import { task } from "../customtypes/taskCustomtypes";
-import FilterSelectorExpansible from "../components/filterSelector/FilterSelector";
+import { task } from "../customtypes/customTypeTask";
+import { createDate } from "../scripts/date";
+import List from "../utils/list/List";
+import Section from "../components/section/Section";
 export default function TaskListManager() {
   let task: task = {
     name: "name",
@@ -19,7 +21,7 @@ export default function TaskListManager() {
   let task3: task = {
     name: "world",
     description: "adasd",
-    date: Date(),
+    date: createDate(2025, 4, 1).toString(),
     finished: true,
   };
 
@@ -27,22 +29,14 @@ export default function TaskListManager() {
 
   const [tasksListBarReference, setTasksListBarReference] = useState(tasksList); //task list filter by the bar
 
-  const [tasksListReference, setTasksListReference] = useState(tasksList); //task list filter by the filter
+  let listOfTasksByDate = [[]];
 
   return (
     <div className="container">
       <SearchBar sendResult={setTasksListBarReference} reference={tasksList} />
-      <div className="filter">
-        <FilterSelectorExpansible
-          sendResult={setTasksListReference}
-          reference={tasksListBarReference}
-        />
-      </div>
+      <div className="filter"></div>
       <div className="tasklist">
-        <p> here listed tasks will be showed </p>
-        {tasksListReference.map((task) => (
-          <p children={task.name}></p>
-        ))}
+        <Section tasks={tasksListBarReference} />
       </div>
     </div>
   );

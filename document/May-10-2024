@@ -1,0 +1,9 @@
+decidi que no voy a usar el filtro de tareas, solo usare la barra de busqueda para filtrarlas.
+tambien hice, el componente List y el componente Section. y claro, borre el componente FilterTask.
+
+i'll make a section component by task list, it component will work
+showing just tasks with same date.
+
+to do that, i need when i will make a new task, Task List Manager make that task in a new 
+list if there aren't list with the same date, in Otherwise Task List Manager will put the task insite
+the existent list.
