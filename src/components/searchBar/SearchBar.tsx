@@ -22,6 +22,8 @@ export default function SearchBar(props: searchBarProps) {
   const toFilterTasks = (event: ChangeEvent<HTMLInputElement>) => {
     let tasksFiltered: task[] = [];
 
+    if (props.reference.length === 0) return;
+
     if (event.currentTarget.value.length === 0) {
       props.sendResult(props.reference);
       return;

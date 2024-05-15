@@ -18,6 +18,10 @@ export const getNormalizedDate = (date: Date) => {
     return `${year}/${month}/${day}`;
 }
 
+export const compareDates = (date1: string|Date, date2: string|Date) => {
+    return getNormalizedDate(new Date(date1)) === getNormalizedDate(new Date(date2));
+}
+
 export const createDate = (year: number, month: number, day: number) => {
     let date = new Date(year, month, day)
     return date;
