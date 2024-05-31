@@ -3,6 +3,7 @@ import styles from "./searchBar.module.css";
 import keyEventHandler from "../../scripts/keyEventHandler";
 import SearchIcon from "../../utils/searchIcon/SearchIcon";
 import { task } from "../../customtypes/customTypeTask";
+import Task from "../../classes/task";
 
 export default function SearchBar(props: searchBarProps) {
   //make ctrlL comand
@@ -14,35 +15,30 @@ export default function SearchBar(props: searchBarProps) {
     const element = ref.current;
     element?.focus();
   };
-
   //start event and action
   keyEventHandler(ctrlL, focusElement);
 
   //filter tasks by the input value
   const toFilterTasks = (event: ChangeEvent<HTMLInputElement>) => {
-    let tasksFiltered: task[] = [];
+    let input = event.currentTarget.value;
 
+    //if there aren't elements on the matrix gonna return
+    if (!props.reference) return;
     if (props.reference.length === 0) return;
 
+    //if there aren't text in the bar it gonna return the reference without changes
     if (event.currentTarget.value.length === 0) {
       props.sendResult(props.reference);
       return;
     }
 
-    for (const task of props.reference)
-      for (let letter = 0; letter < task.name.length; letter++) {
-        if (
-          task.name[letter]?.toLowerCase() !==
-          event.currentTarget.value[letter]?.toLowerCase()
-        )
-          break;
-        if (event.currentTarget.value.length - 1 === letter)
-          tasksFiltered.push(task);
-      }
+    let tasksFiltered = props.reference.map((taskList) => {
+      return taskList.filter((task) => {
+        return task.name.substring(0, input.length) === input;
+      });
+    });
 
     props.sendResult(tasksFiltered);
-
-    console.log(tasksFiltered);
   };
 
   return (
@@ -64,6 +60,6 @@ export default function SearchBar(props: searchBarProps) {
 }
 
 interface searchBarProps {
-  sendResult: React.Dispatch<React.SetStateAction<task[]>>;
-  reference: task[];
+  sendResult: React.Dispatch<React.SetStateAction<Task[][] | undefined>>;
+  reference: Task[][] | undefined;
 }
