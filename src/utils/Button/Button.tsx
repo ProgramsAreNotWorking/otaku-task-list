@@ -1,5 +1,5 @@
 import React from "react";
-import { colors } from "../../customTypes/colors";
+import { color } from "../../customTypes/color";
 import "./Button.css";
 
 export default function Button(props: buttonProps) {
@@ -33,9 +33,9 @@ export default function Button(props: buttonProps) {
 
 interface buttonProps {
   className?: string;
-  type:"button" | "submit" | "reset" | undefined
+  type: "button" | "submit" | "reset" | undefined
   children?: React.ReactNode;
-  onClick?:React.MouseEventHandler<HTMLButtonElement> | undefined
+  onClick?: React.MouseEventHandler<HTMLButtonElement> | undefined
   shape?: "circle" | "rectangle" | "border";
   color?: "danger" | "primary" | "white";
   ownColor?: string;
@@ -43,9 +43,9 @@ interface buttonProps {
 
 Button.defaultProps = {
   className: "",
-  type:"button",
-  children:"",
+  type: "button",
+  children: "",
   shape: "rectangle",
   color: "primary",
-  onClick:()=>{},
+  onClick: () => { },
 };

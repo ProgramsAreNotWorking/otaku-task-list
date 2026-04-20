@@ -18,3 +18,24 @@
 .green {
     background-color: green;
 }
+@property --charcoal{
+  syntax:"<color>";
+  initial-value:#50545Dff;
+}
+@property --mint-leaf{
+  syntax:"<color>";
+  initial-value:#67AD81ff;
+}
+@property --blue-grey{
+  syntax:"<color>";
+  initial-value:#6A9DD5ff;
+}
+@property --light-coral{
+  syntax:"<color>";
+  initial-value:#D87772ff;
+}
+@property --platinum{
+  syntax:"<color>";
+  initial-value:#EEECECff;
+}
+

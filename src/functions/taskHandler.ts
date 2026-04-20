@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { task } from "../../customTypes/task";
+import { task } from "../customTypes/task";
 
 export function TaskHandler() {
   const [taskList, setTaskList] = useState<task[]>([]);
@@ -16,5 +16,5 @@ export function TaskHandler() {
     setTaskList(list.slice(index, index + 1));
   };
 
-  return  {addTask, taskList, removeTask}
+  return { addTask, taskList, removeTask }
 }

@@ -1,18 +1,14 @@
 import { useFormik } from "formik";
 import { task } from "../../customTypes/task";
 import { useContext } from "react";
-import { ManageTaskContext } from "../../contexts/taskContext";
 import styles from "./TaskForm.module.css";
 import Input from "../../utils/FormElements/Input/Input";
 import TextArea from "../../utils/FormElements/TextArea/TextArea";
-import { colors } from "../../customTypes/colors";
+import { color } from "../../customTypes/color";
 import Button from "../../utils/Button/Button";
-import ColorSelect from "./ColorSelect/ColorSelect";
 import { getRandomNumber } from "../../functions/getRandomNumber";
-import Task from "../../Classes/Task";
 
 export default function TaskForm(props: taskFormProps) {
-  const [addTask] = useContext(ManageTaskContext);
 
   type validationParameters = {
     name: string;
@@ -54,7 +50,7 @@ export default function TaskForm(props: taskFormProps) {
       description: "",
       date: "",
       time: "",
-      color: "#38A3DF" as colors,
+      color: "#38A3DF" as color,
       finished: false,
     },
     validate,
@@ -70,7 +66,7 @@ export default function TaskForm(props: taskFormProps) {
         ID: getRandomNumber(),
       };
 
-      addTask(new Task(newTask));
+      //addTask(new Task(newTask));
 
       props.closeModal(false);
     },
@@ -117,12 +113,6 @@ export default function TaskForm(props: taskFormProps) {
                 <></>
               )
             }
-          />
-          <ColorSelect
-            className={styles.form_optionContainer}
-            label="Color"
-            colors={["#38A3DF", "#37D162", "#D6D93F", "#CA3333"]}
-            onChange={(e: colors) => (formik.values.color = e)}
           />
 
           <Input

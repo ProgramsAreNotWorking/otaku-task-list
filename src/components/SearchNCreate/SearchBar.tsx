@@ -1,11 +1,9 @@
-import SearchSVG from "../../../utils/SVG/SearcgSVG";
-import KeyEventHandler from "../../../utils/KeyEventHandler";
+import SearchSVG from "../../utils/SVG/SearcgSVG";
+import KeyEventHandler from "../../customHooks/KeyEventHandler";
 import AddTaskButton from "./AddTaskButton/AddTaskButton";
 import styles from "./SearchBar.module.css";
 import { useRef } from "react";
-import Select from "../../../utils/Select/Select";
-import { filter } from "../../../customTypes/filter";
-export default function SearchBar(props:searchBarProps) {
+export default function SearchBar(props: searchBarProps) {
   const ctrlL = (e: KeyboardEvent) => e.ctrlKey && e.key === "l";
   const ref = useRef<null | HTMLInputElement>(null);
 
@@ -16,9 +14,6 @@ export default function SearchBar(props:searchBarProps) {
 
   KeyEventHandler(ctrlL, focusElement);
 
-  const selectHandler = (e:filter) => {
-    props.setFilterValue(e);
-  }
 
   return (
     <div className={styles.container}>
@@ -35,15 +30,9 @@ export default function SearchBar(props:searchBarProps) {
         </button>
         <AddTaskButton />
       </div>
-      <Select
-        className={styles.filter}
-        options={["Today", "ToDo", "Finished", "All"]}
-        onChange={selectHandler}
-      ></Select>
     </div>
   );
 }
 
-interface searchBarProps{
-  setFilterValue:   React.Dispatch<React.SetStateAction<filter>>
+interface searchBarProps {
 }

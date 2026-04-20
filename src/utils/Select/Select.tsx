@@ -1,15 +1,14 @@
 import { useState } from "react";
 import styles from "./Select.module.css";
-import { filter } from "../../customTypes/filter";
 import DirectionArrowSVG from "../SVG/DownArrowSVG";
-import { colors } from "../../customTypes/colors";
+import { color } from "../../customTypes/color";
 import Option from "./option/Option";
 
 export default function Select(props: selectProps) {
   const [optionsExpanded, setOptionsExpanded] = useState(false);
   const [optionSelected, setOptionSelected] = useState(props.options[0]);
 
-  const onClick = (e:colors|filter) => {
+  const onClick = (e: color) => {
     setOptionSelected(e);
     props.onChange(e);
     setOptionsExpanded(false);
@@ -44,15 +43,15 @@ export default function Select(props: selectProps) {
   );
 }
 
-// type selectType = colors | filter;
+// type selectType = color | filter;
 
 interface selectProps {
   className: string;
-  options: colors[]|filter[];
-  onChange:(e:any) => void
+  options: color[];
+  onChange: (e: any) => void
 }
 
 Select.defaultProps = {
   className: "",
-  onChange:() => {}
+  onChange: () => { }
 };
