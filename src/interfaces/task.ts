@@ -1,8 +1,7 @@
-export type task = {
+export default interface Task {
   name: string;
   date: Date;
   description: string;
   finished: boolean;
-  ID: number
-};
-
+  id?: number;
+}

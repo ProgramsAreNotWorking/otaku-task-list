@@ -1,5 +1,5 @@
 import { useFormik } from "formik";
-import { task } from "../../customTypes/task";
+import { task } from "../../interfaces/task";
 import { useContext } from "react";
 import styles from "./TaskForm.module.css";
 import Input from "../../utils/FormElements/Input/Input";
@@ -9,7 +9,6 @@ import Button from "../../utils/Button/Button";
 import { getRandomNumber } from "../../functions/getRandomNumber";
 
 export default function TaskForm(props: taskFormProps) {
-
   type validationParameters = {
     name: string;
     description: string;
