@@ -1,9 +1,15 @@
 import Task from "./task";
 
 export default interface Database {
-  createTask: (task: Task) => Task[];
-  deleteTask: (task: Task) => Task[];
-  updateTask: (task: Task) => Task[];
-  retriveOneTask: (taskId: number) => Task;
-  retriveManyTask: () => Task[];
+  createTask: (task: Task) => Promise<Task[]>;
+  deleteTask: (taskId: number) => Promise<Task[]>;
+  updateTask: (task: Task) => Promise<Task[]>;
+  retriveOneTask: (taskId: number) => Promise<Task | undefined>;
+  retriveManyTask: (filter: RetriveTasksFilter) => Promise<Task[]>;
+}
+
+export interface RetriveTasksFilter {
+  name?: string;
+  state?: string;
+  today?: boolean;
 }

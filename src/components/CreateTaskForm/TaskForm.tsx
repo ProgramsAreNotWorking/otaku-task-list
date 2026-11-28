@@ -1,5 +1,5 @@
 import { useFormik } from "formik";
-import { task } from "../../interfaces/task";
+import Task from "../../interfaces/task";
 import { useContext } from "react";
 import styles from "./TaskForm.module.css";
 import Input from "../../utils/FormElements/Input/Input";
@@ -56,7 +56,7 @@ export default function TaskForm(props: taskFormProps) {
     onSubmit: (value) => {
       const newDate = new Date(value.date + " " + value.time);
 
-      const newTask: task = {
+      const newTask: Task = {
         name: value.name,
         description: value.description,
         finished: value.finished,
