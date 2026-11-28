@@ -6,13 +6,13 @@ export default interface Task {
   id?: number;
 }
 
-export const TASKSTATE = {
+export const TASK_STATE = {
   FINISHED: "FINISHED",
   TODO: "TODO",
 };
 
-export const TASKFILTERSTATE = {
+export const TASK_FILTER_STATE = {
   ALL: "ALL",
-  FINISHED: TASKSTATE.FINISHED,
-  TODO: TASKSTATE.TODO,
+  FINISHED: TASK_STATE.FINISHED,
+  TODO: TASK_STATE.TODO,
 };

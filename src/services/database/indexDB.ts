@@ -1,117 +1,187 @@
-import Database, { RetriveTasksFilter } from "../../interfaces/database";
+import Database, {
+  CrudResults,
+  DatabaseResult,
+  RetriveManyResult,
+  RetriveTasksFilter,
+} from "../../interfaces/database";
 import { IDBPDatabase, openDB } from "idb";
-import Task, { TASKFILTERSTATE, TASKSTATE } from "../../interfaces/task";
+import Task, { TASK_FILTER_STATE, TASK_STATE } from "../../interfaces/task";
+import { DB_NAME, DB_VERSION, TASK_STORE } from "../../constants/DateConstants";
 
-class IndexDB implements Database {
-  db: IDBPDatabase<unknown> | null = null;
-  dbInitialized = false;
+export class IndexDB implements Database {
+  private db: IDBPDatabase<unknown> | null = null;
 
-  constructor() {
-    openDB("taskList", 1, {
+  private async openDB(): Promise<IDBPDatabase<unknown>> {
+    if (this.db !== null) return this.db;
+
+    this.db = await openDB(DB_NAME, DB_VERSION, {
       upgrade(db) {
-        const store = db.createObjectStore("task", {
-          keyPath: "id",
-          autoIncrement: true,
-        });
+        if (!db.objectStoreNames.contains(TASK_STORE)) {
+          db.createObjectStore(TASK_STORE, {
+            keyPath: "id",
+            autoIncrement: true,
+          });
+        }
       },
-    }).then((result) => {
-      this.db = result;
-      this.dbInitialized = true;
     });
+
+    return this.db;
   }
 
-  async createTask(task: Task) {
-    if (!this.dbInitialized || this.db === null) {
-      this.dbNotInitializedError();
-      return [];
-    }
+  async createTask(task: Task): Promise<DatabaseResult<CrudResults<Task[]>>> {
+    const db = await this.openDB();
 
-    await this.db.add("task", task);
-    return await this.retriveManyTask({});
+    try {
+      const taskId = await db.add(TASK_STORE, task);
+      const tasks: Task[] = await db.getAll(TASK_STORE);
+
+      return {
+        successed: true,
+        data: { taskId, tasks },
+      };
+    } catch (error) {
+      return {
+        successed: false,
+        data: { taskId: 0, tasks: [] },
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
   }
 
-  async deleteTask(taskId: number) {
-    if (!this.dbInitialized || this.db === null) {
-      this.dbNotInitializedError();
-      return [];
-    }
+  async deleteTask(
+    taskId: number,
+  ): Promise<DatabaseResult<CrudResults<Task[]>>> {
+    const db = await this.openDB();
 
-    await this.db.delete("task", taskId);
-    return await this.retriveManyTask({});
+    try {
+      await db.delete(TASK_STORE, taskId);
+      const tasks: Task[] = await db.getAll(TASK_STORE);
+
+      return {
+        successed: true,
+        data: { taskId, tasks },
+      };
+    } catch (error) {
+      return {
+        successed: false,
+        data: { taskId, tasks: [] },
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
   }
 
-  async updateTask(task: Task) {
-    if (!this.dbInitialized || this.db === null) {
-      this.dbNotInitializedError();
-      return [];
-    }
+  async updateTask(task: Task): Promise<DatabaseResult<CrudResults<Task[]>>> {
+    const db = await this.openDB();
 
     if (task.id === undefined) {
-      throw console.error("task must have a valid id");
+      return {
+        successed: false,
+        data: { taskId: 0, tasks: [] },
+        error: "task must have a valid id",
+      };
     }
 
-    await this.db.put("task", task);
-    return await this.retriveManyTask({});
+    const taskId = task.id;
+
+    try {
+      await db.put(TASK_STORE, task);
+      const tasks: Task[] = await db.getAll(TASK_STORE);
+
+      return {
+        successed: true,
+        data: { taskId, tasks },
+      };
+    } catch (error) {
+      return {
+        successed: false,
+        data: { taskId, tasks: [] },
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
   }
 
-  async retriveOneTask(taskId: number): Promise<Task | undefined> {
-    if (!this.dbInitialized || this.db === null) {
-      this.dbNotInitializedError();
-      return;
-    }
+  async retriveOneTask(
+    taskId: number,
+  ): Promise<DatabaseResult<CrudResults<Task | undefined>>> {
+    const db = await this.openDB();
 
     if (taskId === undefined) {
-      throw console.error("task must have a valid id");
+      return {
+        successed: false,
+        data: { taskId, tasks: undefined },
+        error: "task must have a valid id",
+      };
     }
 
-    return await this.db.get("task", taskId);
+    try {
+      const task: Task | undefined = await db.get(TASK_STORE, taskId);
+
+      return {
+        successed: true,
+        data: { taskId, tasks: task },
+      };
+    } catch (error) {
+      return {
+        successed: false,
+        data: { taskId, tasks: undefined },
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
   }
 
-  async retriveManyTask(filter?: RetriveTasksFilter): Promise<Task[]> {
-    if (!this.dbInitialized || this.db === null) {
-      this.dbNotInitializedError();
-      return [];
+  async retriveManyTask(
+    filter: RetriveTasksFilter,
+  ): Promise<DatabaseResult<RetriveManyResult>> {
+    const db = await this.openDB();
+
+    try {
+      const allTasks: Task[] = await db.getAll(TASK_STORE);
+
+      const nameFilter = filter?.name?.trim().toLowerCase() ?? "";
+      const stateFilter = filter?.state?.trim().toUpperCase() ?? "";
+      const todayFilter = filter?.today;
+
+      const matchesAllStates =
+        !stateFilter || stateFilter === TASK_FILTER_STATE.ALL;
+
+      if (!nameFilter && matchesAllStates && todayFilter === undefined) {
+        return {
+          successed: true,
+          data: { tasks: allTasks },
+        };
+      }
+
+      const today = new Date();
+
+      const tasks = allTasks.filter((task) => {
+        const matchesName =
+          !nameFilter || task.name.toLowerCase().includes(nameFilter);
+
+        const matchesState =
+          matchesAllStates || task.state.toUpperCase() === stateFilter;
+
+        const taskDate = new Date(task.date);
+        const isTaskToday =
+          taskDate.getFullYear() === today.getFullYear() &&
+          taskDate.getMonth() === today.getMonth() &&
+          taskDate.getDate() === today.getDate();
+
+        const matchesToday =
+          todayFilter === undefined ? true : isTaskToday === todayFilter;
+
+        return matchesName && matchesState && matchesToday;
+      });
+
+      return {
+        successed: true,
+        data: { tasks },
+      };
+    } catch (error) {
+      return {
+        successed: false,
+        data: { tasks: [] },
+        error: error instanceof Error ? error.message : String(error),
+      };
     }
-
-    const allTasks: Task[] = await this.db.getAll("task");
-
-    const nameFilter = filter?.name?.trim().toLowerCase() ?? "";
-    const stateFilter = filter?.state?.trim().toUpperCase() ?? "";
-    const todayFilter = filter?.today;
-
-    const matchesAllStates =
-      !stateFilter || stateFilter === TASKFILTERSTATE.ALL;
-
-    if (!nameFilter && matchesAllStates && todayFilter === undefined) {
-      return allTasks;
-    }
-
-    const today = new Date();
-
-    return allTasks.filter((task) => {
-      const matchesName =
-        !nameFilter || task.name.toLowerCase().includes(nameFilter);
-
-      const matchesState =
-        matchesAllStates || task.state.toUpperCase() === stateFilter;
-
-      const taskDate = new Date(task.date);
-      const isTaskToday =
-        taskDate.getFullYear() === today.getFullYear() &&
-        taskDate.getMonth() === today.getMonth() &&
-        taskDate.getDate() === today.getDate();
-
-      const matchesToday =
-        todayFilter === undefined ? true : isTaskToday === todayFilter;
-
-      return matchesName && matchesState && matchesToday;
-    });
-  }
-
-  private dbNotInitializedError() {
-    if (this.dbInitialized === false)
-      throw console.error("The database hasn't been initialized");
-
-    return true;
   }
 }
