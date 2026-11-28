@@ -40,9 +40,18 @@ class IndexDB implements Database {
     return await this.retriveManyTask({});
   }
 
-  async updateTask() {
-    let r: Task[] = [];
-    return r;
+  async updateTask(task: Task) {
+    if (!this.dbInitialized || this.db === null) {
+      this.dbNotInitializedError();
+      return [];
+    }
+
+    if (task.id === undefined) {
+      throw console.error("task must have a valid id");
+    }
+
+    await this.db.put("task", task);
+    return await this.retriveManyTask({});
   }
 
   async retriveOneTask(taskId: number): Promise<Task | undefined> {
@@ -100,7 +109,7 @@ class IndexDB implements Database {
   }
 
   private dbNotInitializedError() {
-    if (this.dbInitialized == null)
+    if (this.dbInitialized === false)
       throw console.error("The database hasn't been initialized");
 
     return true;
