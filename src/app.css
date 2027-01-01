@@ -39,3 +39,26 @@
   initial-value:#EEECECff;
 }
 
+
+.App header {
+    display: flex;
+    justify-content: space-between;
+    margin: 2rem 1.5rem 0rem;
+}
+
+.App header .greeter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 2rem;
+}
+
+.App header .greeter p {
+    margin: 0%;
+}
+
+.App header .user_config {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}

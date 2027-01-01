@@ -1,29 +1,31 @@
 import { useEffect, useState } from "react";
 import styles from "./Task.module.css";
-import classTask from "../../Classes/Task";
-import TaskForm from "../CreateTaskForm/TaskForm";
+import TaskForm from "../TaskForm/TaskForm";
+import TaskType, { TASKSTATE } from "../../interfaces/task";
+import modalService from "../../services/modal/modalService";
 
-export default function Task(props: taskProps) {
-  const showDate = `${props.task.date.getHours()} : ${props.task.date.getMinutes()}`;
-
-  const [checked, setChecked] = useState(props.task.finished);
-  const [modal, setModal] = useState(false);
+export default function Task({ task }: taskProps) {
+  const [checked, setChecked] = useState(task.state === TASKSTATE.FINISHED);
 
   useEffect(() => {
-    props.task.finished = checked;
-  })
+    task.state = checked ? TASKSTATE.FINISHED : TASKSTATE.TODO;
+  });
 
   return (
     <div
-    onClick={() => {setModal(true)}}
+      onClick={() => {
+        modalService.open(<TaskForm task={task} />);
+      }}
       className={styles.container}
-      style={{ backgroundColor: props.task.color }}
     >
-      <h3 className={styles.taskName}>{props.task.name}</h3>
-      <p className={styles.date}>{showDate}</p>
-      <p className={styles.description}>{props.task.description}</p>
+      <h3 className={styles.taskName}>{task.name}</h3>
+      <p className={styles.date}>{}</p>
+      <p className={styles.description}>{task.description}</p>
       <div
-        onClick={() => setChecked(!checked)}
+        onClick={(event) => {
+          event.stopPropagation();
+          setChecked(!checked);
+        }}
         className={styles.checkboxContainer}
       >
         <div className={styles.checkbox}>
@@ -57,11 +59,10 @@ export default function Task(props: taskProps) {
           )}
         </div>
       </div>
-      {modal && <TaskForm closeModal={setModal}/>}
     </div>
   );
 }
 
 interface taskProps {
-  task: classTask;
+  task: TaskType;
 }

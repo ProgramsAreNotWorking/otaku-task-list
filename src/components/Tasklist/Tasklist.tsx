@@ -4,11 +4,12 @@ import styles from "./Tasklist.module.css";
 
 export default function TaskList(props: taskListProps) {
   return (
-    <div className={styles.tasklist}>
-      {props.taskList.map((task) => (
-        <Task task={task} />
-      ))}
-      )
+    <div className={styles.container}>
+      <div className={styles.tasklist}>
+        {props.taskList.map((task) => (
+          <Task key={task.id ?? task.name} task={task} />
+        ))}
+      </div>
     </div>
   );
 }

@@ -1,13 +1,14 @@
-import { useContext, useState } from "react";
 import styles from "./AddTaskButton.module.css";
-import CreateTaskForm from "../../CreateTaskForm/TaskForm";
-export default function AddTaskButton() {
-  const [modal, setModal] = useState(false);
+import TaskForm from "../../TaskForm/TaskForm";
+import modalService from "../../../services/modal/modalService";
 
+export default function AddTaskButton() {
   return (
-    <div className={styles.container} onClick={() => setModal(true)}>
+    <div
+      className={styles.container}
+      onClick={() => modalService.open(<TaskForm />)}
+    >
       <div className={styles.circle}></div>
-      {modal && <CreateTaskForm closeModal={setModal} />}
     </div>
   );
 }

@@ -1,79 +1,45 @@
 import { useFormik } from "formik";
-import Task from "../../interfaces/task";
-import { useContext } from "react";
+import { useMemo } from "react";
 import styles from "./TaskForm.module.css";
 import Input from "../../utils/FormElements/Input/Input";
 import TextArea from "../../utils/FormElements/TextArea/TextArea";
-import { color } from "../../customTypes/color";
 import Button from "../../utils/Button/Button";
-import { getRandomNumber } from "../../functions/getRandomNumber";
+import { TaskFormModel } from "./TaskForm.model";
+import Task, { TASKSTATE } from "../../interfaces/task";
+import modalService from "../../services/modal/modalService";
+
+function toDateInput(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function fromDateInput(value: string): Date | undefined {
+  if (!value) return undefined;
+
+  const [year, month, day] = value.split("-").map(Number);
+
+  return new Date(year, month - 1, day);
+}
 
 export default function TaskForm(props: taskFormProps) {
-  type validationParameters = {
-    name: string;
-    description: string;
-    date: string;
-    time: string;
-  };
+  const model = useMemo(() => new TaskFormModel(props.task), []);
 
-  const validate = (value: validationParameters) => {
-    const errors = {
-      name: "",
-      description: "",
-      date: "",
-      time: "",
-    };
-
-    if (!value.name) {
-      errors.name = "Name is required";
-    }
-    if (!value.description) {
-      errors.description = "Description is required";
-    }
-    if (!value.time) {
-      errors.time = "Time is required";
-    }
-    if (!value.date) {
-      errors.date = "Date is required";
-    }
-
-    if (errors.date) return errors;
-    if (errors.name) return errors;
-    if (errors.description) return errors;
-    if (errors.time) return errors;
-  };
+  console.log(model.initialValues);
 
   const formik = useFormik({
     initialValues: {
-      name: "",
-      description: "",
-      date: "",
-      time: "",
-      color: "#38A3DF" as color,
-      finished: false,
+      ...model.initialValues,
+      state: model.initialValues.state || TASKSTATE.TODO,
     },
-    validate,
-    onSubmit: (value) => {
-      const newDate = new Date(value.date + " " + value.time);
+    validate: (value) => model.validate(value),
+    onSubmit: async (value) => {
+      await model.submit(value);
 
-      const newTask: Task = {
-        name: value.name,
-        description: value.description,
-        finished: value.finished,
-        date: newDate,
-        color: value.color,
-        ID: getRandomNumber(),
-      };
-
-      //addTask(new Task(newTask));
-
-      props.closeModal(false);
+      modalService.close();
     },
   });
-
-  const modal = () => {
-    props.closeModal(false);
-  };
 
   return (
     <div className={styles.modalContainer}>
@@ -119,32 +85,19 @@ export default function TaskForm(props: taskFormProps) {
             id="date"
             label="Set date"
             onBlur={formik.handleBlur}
-            onChange={formik.handleChange}
-            value={formik.values.date}
+            onChange={(event) =>
+              formik.setFieldValue("date", fromDateInput(event.target.value))
+            }
+            value={formik.values.date ? toDateInput(formik.values.date) : ""}
             onError={
               formik.errors.date && formik.touched.date ? (
-                <p>{formik.errors.date}</p>
+                <p>{`${formik.errors.date}`}</p>
               ) : (
                 <></>
               )
             }
           />
 
-          <Input
-            type="time"
-            id="time"
-            label="Time"
-            onBlur={formik.handleBlur}
-            onChange={formik.handleChange}
-            value={formik.values.time}
-            onError={
-              formik.errors.time && formik.touched.time ? (
-                <p>{formik.errors.time}</p>
-              ) : (
-                <></>
-              )
-            }
-          />
           <Button className={styles.submit} type="submit" color="primary">
             Create Task
           </Button>
@@ -153,7 +106,7 @@ export default function TaskForm(props: taskFormProps) {
             type="button"
             color="danger"
             shape="circle"
-            onClick={() => props.closeModal(false)}
+            onClick={() => modalService.close()}
           >
             X
           </Button>
@@ -164,5 +117,5 @@ export default function TaskForm(props: taskFormProps) {
 }
 
 interface taskFormProps {
-  closeModal(e: boolean): void;
+  task?: Task;
 }
