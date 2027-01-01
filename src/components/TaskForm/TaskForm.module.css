@@ -12,6 +12,11 @@
   backdrop-filter: blur(3px);
 }
 
+.button_container {
+  display: flex;
+  flex-direction: row;
+  gap: 0.25rem;
+}
 .modal {
   position: relative;
 
@@ -38,7 +43,9 @@
   grid-column: 1 / -1;
 }
 
-.form > div > div {
+.form_name > div,
+.form_description > div,
+.form_date > div {
   display: flex;
   flex-direction: row;
   gap: 0.3rem;

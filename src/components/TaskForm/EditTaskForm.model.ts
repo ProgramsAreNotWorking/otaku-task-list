@@ -1,6 +1,6 @@
 import Task, { TASKSTATE } from "../../interfaces/task";
 import TaskFormModel, { TaskFormValidation } from "../../interfaces/taskform";
-import taskService from "../../services/taskManager/taskManager";
+import taskStore from "../../services/taskManager/taskStore";
 
 export class EditTaskFormModel implements TaskFormModel {
   readonly initialValues: Task = {
@@ -39,15 +39,15 @@ export class EditTaskFormModel implements TaskFormModel {
     if (errors.date) return errors;
     if (errors.name) return errors;
     if (errors.description) return errors;
-    if (errors.time) return errors;
+    if (errors.state) return errors;
   }
 
   async submit(value: Task): Promise<Task[]> {
-    return await taskService.updateTask(value);
+    return await taskStore.updateTask(value);
   }
 
   async reset(value: Task): Promise<Task[]> {
-    if (value.id) return await taskService.deleteTask(value.id);
+    if (value.id) return await taskStore.deleteTask(value.id);
     return [];
   }
 }

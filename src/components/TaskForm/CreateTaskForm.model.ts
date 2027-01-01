@@ -1,6 +1,6 @@
 import Task, { TASKSTATE } from "../../interfaces/task";
 import TaskFormModel, { TaskFormValidation } from "../../interfaces/taskform";
-import taskService from "../../services/taskManager/taskManager";
+import taskStore from "../../services/taskManager/taskStore";
 
 export class CreateTaskFormModel implements TaskFormModel {
   readonly initialValues: Task = {
@@ -39,7 +39,7 @@ export class CreateTaskFormModel implements TaskFormModel {
   }
 
   async submit(value: Task): Promise<Task[]> {
-    return await taskService.createTask(value);
+    return await taskStore.createTask(value);
   }
 
   async reset(value: any): Promise<any> {}

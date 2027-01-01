@@ -1,55 +1,54 @@
 import "./app.css";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Background from "./components/Background/Background";
 import SearchBar from "./components/SearchNCreate/SearchBar";
 import TaskList from "./components/Tasklist/Tasklist";
 import CurrentDate from "./utils/currentDate/CurrentDate";
-import SettingsSVG from "./utils/SVG/SettingsSVG";
-import UserSVG from "./utils/SVG/UserSVG";
+import SettingsButton from "./components/configuration/SettingsButton";
 import ModalHost from "./components/ModalHost/ModalHost";
-import Task from "./interfaces/task";
-import settingsService from "./services/configuration/settings";
-import taskService from "./services/taskManager/taskManager";
+import settingsStore from "./services/configuration/settingsStore";
+import taskStore from "./services/taskManager/taskStore";
 
 function App() {
-  const [taskList, setTaskList] = useState<Task[]>([]);
+  const taskList = useSyncExternalStore(
+    taskStore.subscribe,
+    taskStore.getSnapshot,
+  );
+  const settings = useSyncExternalStore(
+    settingsStore.subscribe,
+    settingsStore.getSnapshot,
+  );
   const [background, setBackground] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    const unsubscribe = taskService.subscribe(setTaskList);
-
-    taskService.retriveManyTask({}).then(setTaskList);
-
-    return unsubscribe;
+    taskStore.load();
+    settingsStore.load();
   }, []);
 
   useEffect(() => {
-    let objectUrl: string | undefined;
-    let cancelled = false;
+    if (!settings.background) {
+      setBackground(undefined);
+      return;
+    }
 
-    settingsService.getBackground().then((blob) => {
-      if (!blob || cancelled) return;
-
-      objectUrl = URL.createObjectURL(blob);
-      setBackground(objectUrl);
-    });
+    const objectUrl = URL.createObjectURL(settings.background);
+    setBackground(objectUrl);
 
     return () => {
-      cancelled = true;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      URL.revokeObjectURL(objectUrl);
     };
-  }, []);
+  }, [settings.background]);
 
   return (
     <div className="App">
       <Background background={background} />
       <header>
         <div className="greeter">
-          <p>Hello, user</p>
+          <p>Hello, {settings.username ?? "user"}</p>
           <CurrentDate />
         </div>
         <div className="user_config">
-          <SettingsSVG className="" />
+          <SettingsButton />
         </div>
       </header>
       <div>

@@ -1,5 +1,5 @@
 import { useFormik } from "formik";
-import React, { useMemo } from "react";
+import React, { ReactElement, useMemo } from "react";
 import styles from "./TaskForm.module.css";
 import Input from "../../utils/FormElements/Input/Input";
 import TextArea from "../../utils/FormElements/TextArea/TextArea";
@@ -26,7 +26,8 @@ function fromDateInput(value: string): Date | undefined {
 export default function TaskForm({
   task,
   taskFormModel,
-  children,
+  submitButton,
+  resetButton,
 }: taskFormProps) {
   const model = useMemo(() => taskFormModel, []);
 
@@ -136,13 +137,17 @@ export default function TaskForm({
           </div>
 
           <div className={styles.actions}>
-            {children}
+            <div className={styles.button_container}>
+              {submitButton}
+              {resetButton}
+            </div>
 
             <Button
               className={styles.exit}
               type="button"
               color="danger"
               shape="circle"
+              size="sm"
               onClick={() => modalService.close()}
             >
               X
@@ -157,5 +162,6 @@ export default function TaskForm({
 interface taskFormProps {
   taskFormModel: TaskFormModel;
   task?: Task;
-  children?: React.ReactElement;
+  submitButton?: React.ReactElement;
+  resetButton?: React.ReactElement;
 }

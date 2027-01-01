@@ -10,9 +10,10 @@ export default function AddTaskButton() {
       className={styles.container}
       onClick={() =>
         modalService.open(
-          <TaskForm taskFormModel={new CreateTaskFormModel()}>
-            <Button type="submit">create</Button>
-          </TaskForm>,
+          <TaskForm
+            taskFormModel={new CreateTaskFormModel()}
+            submitButton={<Button type="submit">create</Button>}
+          />,
         )
       }
     >

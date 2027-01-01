@@ -1,28 +1,39 @@
-import { useEffect, useState } from "react";
 import styles from "./Task.module.css";
 import TaskForm from "../TaskForm/TaskForm";
 import TaskType, { TASKSTATE } from "../../interfaces/task";
+import taskStore from "../../services/taskManager/taskStore";
 import modalService from "../../services/modal/modalService";
 import { EditTaskFormModel } from "../TaskForm/EditTaskForm.model";
 import Button from "../../utils/Button/Button";
 
 export default function Task({ task }: taskProps) {
-  const [checked, setChecked] = useState(task.state === TASKSTATE.FINISHED);
+  const isFinished = task.state === TASKSTATE.FINISHED;
 
-  useEffect(() => {
-    task.state = checked ? TASKSTATE.FINISHED : TASKSTATE.TODO;
-  });
+  const toggleState = () => {
+    taskStore.updateTask({
+      ...task,
+      state: isFinished ? TASKSTATE.TODO : TASKSTATE.FINISHED,
+    });
+  };
 
   return (
     <div
       onClick={() => {
         modalService.open(
-          <TaskForm task={task} taskFormModel={new EditTaskFormModel(task)}>
-            <div>
-              <Button type="submit">edit</Button>
-              <Button type="reset">delete</Button>
-            </div>
-          </TaskForm>,
+          <TaskForm
+            task={task}
+            taskFormModel={new EditTaskFormModel(task)}
+            submitButton={
+              <Button type="submit" color="primary">
+                edit
+              </Button>
+            }
+            resetButton={
+              <Button type="reset" color="danger">
+                delete
+              </Button>
+            }
+          ></TaskForm>,
         );
       }}
       className={styles.container}
@@ -33,12 +44,12 @@ export default function Task({ task }: taskProps) {
       <div
         onClick={(event) => {
           event.stopPropagation();
-          setChecked(!checked);
+          toggleState();
         }}
         className={styles.checkboxContainer}
       >
         <div className={styles.checkbox}>
-          {checked ? (
+          {isFinished ? (
             <svg
               className={styles.check}
               viewBox="0 0 24 24"

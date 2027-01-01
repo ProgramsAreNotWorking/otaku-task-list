@@ -1,5 +1,4 @@
 import React from "react";
-import { color } from "../../customTypes/color";
 import "./Button.css";
 
 export default function Button(props: buttonProps) {
@@ -8,7 +7,7 @@ export default function Button(props: buttonProps) {
       <div className={props.className}>
         <button
           type={props.type}
-          className={`button ${props.shape} ${props.color} ${props.className}`}
+          className={`button ${props.shape} ${props.color} ${props.size}`}
           style={{ backgroundColor: props.ownColor }}
           onClick={props.onClick}
         >
@@ -17,12 +16,12 @@ export default function Button(props: buttonProps) {
       </div>
     );
 
-  //else do it
+  //else do this
   return (
     <div className={props.className}>
       <button
         type={props.type}
-        className={`button ${props.shape} ${props.color}`}
+        className={`button ${props.shape} ${props.size} ${props.color}`}
         onClick={props.onClick}
       >
         {props.children}
@@ -33,11 +32,12 @@ export default function Button(props: buttonProps) {
 
 interface buttonProps {
   className?: string;
-  type: "button" | "submit" | "reset" | undefined
+  type: "button" | "submit" | "reset" | undefined;
   children?: React.ReactNode;
-  onClick?: React.MouseEventHandler<HTMLButtonElement> | undefined
+  onClick?: React.MouseEventHandler<HTMLButtonElement> | undefined;
   shape?: "circle" | "rectangle" | "border";
   color?: "danger" | "primary" | "white";
+  size: "sm" | "md" | "lg";
   ownColor?: string;
 }
 
@@ -47,5 +47,6 @@ Button.defaultProps = {
   children: "",
   shape: "rectangle",
   color: "primary",
-  onClick: () => { },
+  size: "md",
+  onClick: () => {},
 };
