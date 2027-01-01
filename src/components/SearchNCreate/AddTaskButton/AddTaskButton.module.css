@@ -1,0 +1,52 @@
+.container {
+    display: flex;
+    align-items: center;
+
+    margin-left: 0.5rem;
+}
+
+.circle {
+    position: relative;
+    background-color: #3760C9;
+    border-radius: 30px;
+
+    width: 3rem;
+    height: 3rem;
+}
+
+.circle:hover {
+    background-color: #173b96;
+    cursor: pointer;
+}
+
+.circle::after {
+    display: block;
+
+    position: absolute;
+    content: " ";
+    width: 1.5rem;
+    height: 0.35rem;
+
+    top: 45%;
+    left: 25%;
+
+    border-radius: 20px;
+
+    background-color: white;
+}
+
+.circle::before {
+    display: block;
+
+    position: absolute;
+    content: " ";
+    height: 1.5rem;
+    width: 0.35rem;
+
+    top: 25%;
+    left: 44%;
+
+    border-radius: 20px;
+
+    background-color: white;
+}

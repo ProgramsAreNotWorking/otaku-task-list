@@ -1,0 +1,63 @@
+.container {
+    width: 6.8rem;
+
+    display: flex;
+    flex-direction: column;
+
+    position: absolute;
+    top: 11.6rem;
+
+    align-items: center;
+    user-select: none;
+
+    margin-left: 1.5rem;
+
+}
+
+.expander {
+    width: 100%;
+    display: flex;
+
+    background-color: rgba(240, 242, 243, 1);
+    border: none;
+
+    margin: 0px;
+
+    text-align: left;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(78, 78, 78, 0.8);
+
+    font-size: 0.8rem;
+
+}
+
+.expander:hover {
+    cursor: pointer;
+    background-color: rgb(206, 215, 219);
+
+}
+
+.arrow{
+    display: flex;
+    color: rgba(112, 112, 112, 1);
+
+}
+
+.separator{
+    width: 100%;
+    height: 0.5rem;
+
+    background-color: rgb(247, 227, 189);
+
+}
+
+.options_container{
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0px;
+}

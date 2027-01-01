@@ -1,4 +1,68 @@
-.App{
+.App {
+    display: grid;
+
+    grid-template-rows: auto 1fr;
+
     height: 100vh;
-    width: 100vw;
+    overflow: hidden;
+}
+
+.background_image::selection {
+    user-select: none;
+}
+
+.red {
+    background-color: brown;
+}
+
+.green {
+    background-color: green;
+}
+@property --charcoal{
+  syntax:"<color>";
+  initial-value:#50545Dff;
+}
+@property --mint-leaf{
+  syntax:"<color>";
+  initial-value:#67AD81ff;
+}
+@property --blue-grey{
+  syntax:"<color>";
+  initial-value:#6A9DD5ff;
+}
+@property --light-coral{
+  syntax:"<color>";
+  initial-value:#D87772ff;
+}
+@property --platinum{
+  syntax:"<color>";
+  initial-value:#EEECECff;
+}
+
+
+.App header {
+    display: flex;
+    justify-content: space-between;
+    margin: 2rem 1.5rem 0rem;
+}
+
+.App header .greeter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 2rem;
+}
+
+.App header .greeter p {
+    margin: 0%;
+}
+
+.App header .user_config {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+button:hover {
+    cursor: pointer;
 }

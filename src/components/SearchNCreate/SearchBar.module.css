@@ -1,0 +1,74 @@
+.container{
+    display: flex;
+    flex-direction: column;
+
+    height: 6rem;
+    margin: 1.5rem 20% 0% 20%;
+
+    user-select: none;
+}
+
+
+.bar_container {
+    width: auto;
+    height: 2.8rem;
+
+    display: flex;
+    justify-content: center;
+
+    margin-bottom: 1rem;
+}
+
+.bar{
+    border: 0px ; 
+    border-bottom-left-radius:40px;
+    border-top-left-radius:40px;
+
+    width: 100%;
+
+    text-indent: 2rem;
+
+    background-color: #FFFFFF;
+
+    font-size: 1.2rem;
+}
+
+.bar:focus{
+    outline: none;
+}
+
+.bar::placeholder{
+    color: rgba(0, 0, 0, 0.2);
+}
+
+
+.search{
+    border: 0px ; 
+    border-bottom-right-radius:40px;
+    border-top-right-radius:40px;
+
+    width: 4rem;
+
+    background-color: #FFFFFF;
+}
+.search:hover{
+    background-color: #ececec;
+    cursor: pointer;
+}
+
+
+.createTaskButton {
+    display: flex;
+    position: relative;
+    align-items: center;
+}
+
+.createTaskButton::before {
+    position: absolute;
+    content: "         ";
+    width: 1.5rem;
+    height: 1.5rem;
+    left: 0.7rem;
+    background-color: white;
+    z-index: -1;
+}

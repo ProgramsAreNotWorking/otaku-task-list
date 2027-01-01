@@ -1,0 +1,13 @@
+.tasklist {
+  display: flex;
+
+  flex-direction: column;
+  /* grid-template-columns: repeat(auto-fill, minmax(16.2rem, 1fr)); */
+  gap: 1.4rem;
+
+  margin: 1.5rem 20% 0% 20%;
+}
+
+.container {
+  overflow-y: scroll;
+}
