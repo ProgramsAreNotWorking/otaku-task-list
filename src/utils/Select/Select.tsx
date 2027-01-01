@@ -8,11 +8,11 @@ export default function Select(props: selectProps) {
   const [optionsExpanded, setOptionsExpanded] = useState(false);
   const [optionSelected, setOptionSelected] = useState(props.options[0]);
 
-  const onClick = (e: color) => {
+  const onClick = (e: string) => {
     setOptionSelected(e);
     props.onChange(e);
     setOptionsExpanded(false);
-  }
+  };
 
   return (
     <div className={styles.container + " " + props.className}>
@@ -33,7 +33,9 @@ export default function Select(props: selectProps) {
         <div className={styles.options_container}>
           <div className={styles.separator}></div>
           {props.options.map((e) => (
-            <Option name={e} onClick={() => onClick(e)}>{e}</Option>
+            <Option name={e} onClick={() => onClick(e)}>
+              {e}
+            </Option>
           ))}
         </div>
       ) : (
@@ -47,11 +49,11 @@ export default function Select(props: selectProps) {
 
 interface selectProps {
   className: string;
-  options: color[];
-  onChange: (e: any) => void
+  options: string[];
+  onChange: (e: any) => void;
 }
 
 Select.defaultProps = {
   className: "",
-  onChange: () => { }
+  onChange: () => {},
 };

@@ -1,52 +1,180 @@
 .modalContainer {
-    position: fixed;
-    z-index: 1;
-    top: 0px;
-    right: 0px;
-    background-color: rgba(0, 0, 0, 0.4);
-    width: 100%;
-    height: 100%;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
 }
 
 .modal {
-    background-color: aliceblue;
-    width: 80%;
-    height: 80%;
+  position: relative;
 
-    position: fixed;
+  width: min(92vw, 40rem);
+  max-height: 88vh;
+  overflow-y: auto;
 
-    top: 10%;
-    right: 10%;
+  padding: 2rem 2.25rem;
+
+  background-color: #f8fafc;
+  border-radius: 18px;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
 }
 
 .form {
-    display: grid;
-    grid-template-rows: 1fr 2fr 1fr;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 1rem;
-    gap: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.25rem;
 }
 
-.form_name {
-    grid-row: 1/2;
-    grid-column: 1/5;
+.form_name,
+.form_description,
+.actions {
+  grid-column: 1 / -1;
 }
 
-.form_description {
-    grid-row: 2/3;
-    grid-column: 1/5;
+.form > div > div {
+  display: flex;
+  flex-direction: row;
+  gap: 0.3rem;
+}
+
+.form label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form input[type="text"],
+.form input[type="date"] {
+  width: 100%;
+  height: 2.75rem;
+  box-sizing: border-box;
+
+  padding: 0 0.8rem;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #0f172a;
+
+  font-size: 1rem;
+  font-family: inherit;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.form textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 0.65rem 0.8rem;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #0f172a;
+
+  font-size: 1rem;
+  font-family: inherit;
+  line-height: 1.5;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.form input[type="text"]:focus,
+.form input[type="date"]:focus,
+.form textarea:focus {
+  outline: none;
+  border-color: #45b6fe;
+  box-shadow: 0 0 0 3px rgba(69, 182, 254, 0.25);
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+
+.form_state {
+  display: flex;
+  flex-direction: column;
+}
+
+.checkbox_state {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  height: 2.75rem;
+  box-sizing: border-box;
+  padding: 0 0.8rem;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #ffffff;
+
+  cursor: pointer;
+}
+
+.form .checkbox_state {
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.checkbox_state input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: #45b6fe;
+  cursor: pointer;
+}
+
+.form .error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 0.25rem;
 }
 
 .submit {
-    width: 16rem;
-    height: 4rem;
+  width: 11rem;
+  height: 2.75rem;
 }
 
-.exit{
-    width: 2rem;
-    height: 2rem;
-    position: absolute;
-    top: .6rem;
-    right: .6rem;
+.submit button {
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
 
+.exit {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+
+  width: 2rem;
+  height: 2rem;
+}
+
+.exit button {
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
 }

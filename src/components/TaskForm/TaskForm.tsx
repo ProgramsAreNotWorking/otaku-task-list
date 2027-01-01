@@ -1,12 +1,12 @@
 import { useFormik } from "formik";
-import { useMemo } from "react";
+import React, { useMemo } from "react";
 import styles from "./TaskForm.module.css";
 import Input from "../../utils/FormElements/Input/Input";
 import TextArea from "../../utils/FormElements/TextArea/TextArea";
 import Button from "../../utils/Button/Button";
-import { TaskFormModel } from "./TaskForm.model";
 import Task, { TASKSTATE } from "../../interfaces/task";
 import modalService from "../../services/modal/modalService";
+import TaskFormModel from "../../interfaces/taskform";
 
 function toDateInput(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -23,10 +23,12 @@ function fromDateInput(value: string): Date | undefined {
   return new Date(year, month - 1, day);
 }
 
-export default function TaskForm(props: taskFormProps) {
-  const model = useMemo(() => new TaskFormModel(props.task), []);
-
-  console.log(model.initialValues);
+export default function TaskForm({
+  task,
+  taskFormModel,
+  children,
+}: taskFormProps) {
+  const model = useMemo(() => taskFormModel, []);
 
   const formik = useFormik({
     initialValues: {
@@ -39,12 +41,21 @@ export default function TaskForm(props: taskFormProps) {
 
       modalService.close();
     },
+    onReset: async (value) => {
+      await model.reset(value);
+
+      modalService.close();
+    },
   });
 
   return (
     <div className={styles.modalContainer}>
       <div className={styles.modal}>
-        <form className={styles.form} onSubmit={formik.handleSubmit}>
+        <form
+          className={styles.form}
+          onReset={formik.handleReset}
+          onSubmit={formik.handleSubmit}
+        >
           <Input
             className={styles.form_name}
             type="text"
@@ -56,7 +67,7 @@ export default function TaskForm(props: taskFormProps) {
             value={formik.values.name}
             onError={
               formik.errors.name && formik.touched.name ? (
-                <p>{formik.errors.name}</p>
+                <p className={styles.error}>{formik.errors.name}</p>
               ) : (
                 <></>
               )
@@ -73,7 +84,7 @@ export default function TaskForm(props: taskFormProps) {
             className={styles.form_description}
             onError={
               formik.errors.description && formik.touched.description ? (
-                <p>{formik.errors.description}</p>
+                <p className={styles.error}>{formik.errors.description}</p>
               ) : (
                 <></>
               )
@@ -81,6 +92,7 @@ export default function TaskForm(props: taskFormProps) {
           />
 
           <Input
+            className={styles.form_date}
             type="date"
             id="date"
             label="Set date"
@@ -91,25 +103,51 @@ export default function TaskForm(props: taskFormProps) {
             value={formik.values.date ? toDateInput(formik.values.date) : ""}
             onError={
               formik.errors.date && formik.touched.date ? (
-                <p>{`${formik.errors.date}`}</p>
+                <p className={styles.error}>{`${formik.errors.date}`}</p>
               ) : (
                 <></>
               )
             }
           />
 
-          <Button className={styles.submit} type="submit" color="primary">
-            Create Task
-          </Button>
-          <Button
-            className={styles.exit}
-            type="button"
-            color="danger"
-            shape="circle"
-            onClick={() => modalService.close()}
-          >
-            X
-          </Button>
+          <div className={styles.form_state}>
+            <label htmlFor="state">State</label>
+            <label className={styles.checkbox_state}>
+              <input
+                type="checkbox"
+                id="state"
+                name="state"
+                checked={formik.values.state === TASKSTATE.FINISHED}
+                onChange={(event) =>
+                  formik.setFieldValue(
+                    "state",
+                    event.target.checked ? TASKSTATE.FINISHED : TASKSTATE.TODO,
+                  )
+                }
+                onBlur={formik.handleBlur}
+              />
+              Finished
+            </label>
+            {formik.errors.state ? (
+              <p className={styles.error}>{formik.errors.state}</p>
+            ) : (
+              <></>
+            )}
+          </div>
+
+          <div className={styles.actions}>
+            {children}
+
+            <Button
+              className={styles.exit}
+              type="button"
+              color="danger"
+              shape="circle"
+              onClick={() => modalService.close()}
+            >
+              X
+            </Button>
+          </div>
         </form>
       </div>
     </div>
@@ -117,5 +155,7 @@ export default function TaskForm(props: taskFormProps) {
 }
 
 interface taskFormProps {
+  taskFormModel: TaskFormModel;
   task?: Task;
+  children?: React.ReactElement;
 }

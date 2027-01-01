@@ -1,20 +1,16 @@
-.label_container{
-    display: flex;
+.label {
+  font-size: 1.7rem;
 }
-
-.label{
-    font-size: 1.7rem;
-}
-.label_container p{
-    color: darkred;
-    margin: 0px;
-    margin-left: .4rem;
-    align-self:center;
-    font-size: 1.15rem;
+.label_container p {
+  color: darkred;
+  margin: 0px;
+  margin-left: 0.4rem;
+  align-self: center;
+  font-size: 1.15rem;
 }
 
 .input {
-    width: 90%;
-    height: 2rem;
-    font-size: 1.4rem;
+  width: 90%;
+  height: 2rem;
+  font-size: 1.4rem;
 }

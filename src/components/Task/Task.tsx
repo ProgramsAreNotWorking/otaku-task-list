@@ -3,6 +3,8 @@ import styles from "./Task.module.css";
 import TaskForm from "../TaskForm/TaskForm";
 import TaskType, { TASKSTATE } from "../../interfaces/task";
 import modalService from "../../services/modal/modalService";
+import { EditTaskFormModel } from "../TaskForm/EditTaskForm.model";
+import Button from "../../utils/Button/Button";
 
 export default function Task({ task }: taskProps) {
   const [checked, setChecked] = useState(task.state === TASKSTATE.FINISHED);
@@ -14,7 +16,14 @@ export default function Task({ task }: taskProps) {
   return (
     <div
       onClick={() => {
-        modalService.open(<TaskForm task={task} />);
+        modalService.open(
+          <TaskForm task={task} taskFormModel={new EditTaskFormModel(task)}>
+            <div>
+              <Button type="submit">edit</Button>
+              <Button type="reset">delete</Button>
+            </div>
+          </TaskForm>,
+        );
       }}
       className={styles.container}
     >

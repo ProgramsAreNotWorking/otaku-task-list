@@ -1,13 +1,16 @@
 import React from "react";
-import styles from "./Option.module.css"
+import styles from "./Option.module.css";
 
 export default function Option(props: optionProps) {
   return (
-    <button className={styles.option}
+    <button
+      className={styles.option}
       name={props.name}
       type="button"
       onClick={props.onClick}
-    >{props.children}</button>
+    >
+      {props.children}
+    </button>
   );
 }
 
@@ -16,7 +19,8 @@ interface optionProps {
   children: string;
   onClick: React.MouseEventHandler<HTMLButtonElement> | undefined;
 }
-Option.defaultProps={
-    name:"",
-    children:"",
-}
+Option.defaultProps = {
+  name: "",
+  children: "",
+};
+

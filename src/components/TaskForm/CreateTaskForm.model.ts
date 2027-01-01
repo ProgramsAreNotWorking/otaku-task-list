@@ -1,7 +1,8 @@
 import Task, { TASKSTATE } from "../../interfaces/task";
+import TaskFormModel, { TaskFormValidation } from "../../interfaces/taskform";
 import taskService from "../../services/taskManager/taskManager";
 
-export class TaskFormModel {
+export class CreateTaskFormModel implements TaskFormModel {
   readonly initialValues: Task = {
     name: "",
     description: "",
@@ -9,12 +10,8 @@ export class TaskFormModel {
     state: "",
   };
 
-  constructor(initialValues: Task | undefined) {
-    if (initialValues) this.initialValues = initialValues;
-  }
-
   validate(value: Task) {
-    const errors = {
+    const errors: TaskFormValidation = {
       name: "",
       description: "",
       date: "",
@@ -32,7 +29,7 @@ export class TaskFormModel {
       errors.date = "Date is required";
     }
     if (!value.state) {
-      errors.state = "State  is somehow required";
+      errors.state = "State is somehow required";
     }
 
     if (errors.date) return errors;
@@ -40,7 +37,10 @@ export class TaskFormModel {
     if (errors.description) return errors;
     if (errors.time) return errors;
   }
+
   async submit(value: Task): Promise<Task[]> {
     return await taskService.createTask(value);
   }
+
+  async reset(value: any): Promise<any> {}
 }
